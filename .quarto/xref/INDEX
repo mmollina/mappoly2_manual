@@ -1,0 +1,44 @@
+{
+  "03-installation.qmd": {
+    "03-installation.html": "4f1e251b"
+  },
+  "index.qmd": {
+    "index.html": "785b3952"
+  },
+  "01-introduction.qmd": {
+    "01-introduction.html": "821ba579"
+  },
+  "02-theoretical-foundations.qmd": {
+    "02-theoretical-foundations.html": "59a98eaa"
+  },
+  "04-data-input.qmd": {
+    "04-data-input.html": "dca30a3c"
+  },
+  "05-workflow.qmd": {
+    "05-workflow.html": "20ecc2e8"
+  },
+  "06-advanced-analysis.qmd": {
+    "06-advanced-analysis.html": "fef0874c"
+  },
+  "07-visualization.qmd": {
+    "07-visualization.html": "d32d632d"
+  },
+  "08-case-studies.qmd": {
+    "08-case-studies.html": "fb7ee239"
+  },
+  "09-optimization.qmd": {
+    "09-optimization.html": "5dfe0cc6"
+  },
+  "10-faq.qmd": {
+    "10-faq.html": "0b53698a"
+  },
+  "11-appendix.qmd": {
+    "11-appendix.html": "a062351f"
+  },
+  "references.qmd": {
+    "references.html": "86889366"
+  },
+  "12-references.qmd": {
+    "12-references.html": "1b30a921"
+  }
+}

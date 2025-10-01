@@ -1,0 +1,6 @@
+# FAQ and Troubleshooting
+
+**Q:** My map shows inflated distances—what should I check?  
+**A:** Confirm genotype quality, missing data thresholds, and phasing parameters.
+
+Add questions and answers as they arise during your analyses.

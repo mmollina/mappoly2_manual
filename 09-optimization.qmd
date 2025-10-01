@@ -1,0 +1,16 @@
+# Performance and Optimization
+
+Large polyploid datasets can be computationally demanding.
+
+## Parallel Processing
+
+```r
+future::plan(multisession, workers = 8)
+```
+
+## Memory Management Tips
+
+- Use `as.data.table()` for large genotype matrices  
+- Save intermediate objects with `qs::qsave()`  
+
+_Add benchmarks and profiling results as you refine your pipeline._

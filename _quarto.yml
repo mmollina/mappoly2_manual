@@ -1,0 +1,58 @@
+project:
+  type: book
+book:
+  title: "The mappoly2 Manual"
+  author: "Marcelo Mollinari"
+  date: "2025"
+  chapters:
+    - index.qmd
+    - 01-introduction.qmd
+    - 02-theoretical-foundations.qmd
+    - 03-installation.qmd
+    - 04-data-input.qmd
+    - 05-workflow.qmd
+    - 06-advanced-analysis.qmd
+    - 07-visualization.qmd
+    - 08-case-studies.qmd
+  appendices:
+    - 09-optimization.qmd
+    - 10-faq.qmd
+    - 11-appendix.qmd
+    - 12-references.qmd
+format:
+  pdf:
+    documentclass: scrbook  # more modern than 'book'
+    pdf-engine: xelatex
+    highlight-style: github
+    toc: true
+    number-sections: true
+    lof: false
+    lot: false
+    keep-tex: true
+    colorlinks: true
+    classoption: 11pt
+    geometry:
+      - top = 30mm
+      - left = 20mm
+      - right = 20mm
+      - bottom = 30mm
+      - heightrounded
+  html:
+    theme: cosmo
+    fontsize: 1.1em
+    linestretch: 1.7
+    html-math-method: mathjax
+    number-sections: true
+    number-depth: 3
+    toc: true
+    include-in-header: []
+metadata-files: []
+open: true
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: source
+bibliography: references.bib
+csl: apa.csl   # Optional: for citation style (e.g., APA, MLA, Nature)
+citeproc: true

@@ -1,0 +1,11 @@
+# Case Studies
+
+Three example datasets illustrate typical workflows:
+
+1. **Tetraploid F1 Population (Potato)**  
+2. **Hexaploid Multi‑Family (Sweetpotato)**  
+3. **Octoploid Synthetic Population**
+
+Each case provides raw data, R code, and discussion of results.
+
+_Coming soon._

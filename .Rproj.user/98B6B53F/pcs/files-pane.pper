@@ -1,0 +1,17 @@
+{
+    "sortOrder": [
+        {
+            "columnIndex": 3,
+            "ascending": true
+        },
+        {
+            "columnIndex": 2,
+            "ascending": true
+        },
+        {
+            "columnIndex": 4,
+            "ascending": false
+        }
+    ],
+    "path": "/Volumes/T7/New_MacBook_Pro_Black/repos/official_repos/mappoly2_book"
+}

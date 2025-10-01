@@ -1,0 +1,102 @@
+## Getting Started with `mappoly2` and the Companion Data Package {#sec-installation}
+
+### Installation and Setup
+
+`mappoly2` is designed to run within the R statistical environment and depends on several R packages for its core functionality. It is compatible with major operating systems (macOS, Linux, Windows), but some operations—particularly parallel computing and LaTeX-based output—may require additional tools.
+
+#### Minimum Requirements
+
+* R version ≥ 4.0
+* Operating system: macOS, Linux, or Windows
+* Internet connection for installing dependencies
+
+#### Installing from GitHub (Development Version)
+
+The development version of `mappoly2` can be installed directly from GitHub using the `devtools` package:
+
+```r
+install.packages("devtools")
+devtools::install_github("mmollinari/mappoly2")
+```
+
+#### Installing Dependencies
+
+Once installed, you can load `mappoly2` and install its required packages:
+
+```r
+library(mappoly2)
+mappoly2::install_mappoly_dependencies()
+```
+
+This will automatically install core dependencies such as:
+
+* dplyr, tibble, ggplot2, purrr
+* Rcpp, parallel, RcppParallel
+
+##### Package Compilation Issues
+
+If you receive compilation errors (especially related to `Rcpp` or `parallel`), ensure that:
+
+* Rtools is installed on Windows
+* Xcode Command Line Tools are installed on macOS
+* Build tools (make, gcc) are available on Linux
+
+#### Summary
+
+Once `mappoly2` and its dependencies are installed, you are ready to begin loading data and constructing linkage maps. The next section introduces the `mappoly2data` companion package, which provides example datasets for learning and reproducibility.
+
+---
+
+### Companion Package: `mappoly2data`
+
+To facilitate reproducibility and hands-on learning, we provide a curated collection of example datasets in the R package `mappoly2data`. These datasets are specifically formatted for use with `mappoly2` and represent a diverse range of species (e.g., alfalfa, potato, rose, sweetpotato, apple), ploidy levels (2x, 4x, 6x), and population types (biparental F1, backcross, multipopulation, and simulated).
+
+#### Installing `mappoly2data`
+
+To install the latest development version of the dataset package, run:
+
+```r
+devtools::install_github("mmollina/mappoly2data")
+```
+
+The repository is available at: [https://github.com/mmollina/mappoly2data](https://github.com/mmollina/mappoly2data)
+
+Once the package is installed, example files can be accessed using `system.file()`:
+
+```r
+library(mappoly2data)
+file.in <- system.file("extdata/potato/potato.csv", package = "mappoly2data")
+```
+
+Some datasets are derived from actual breeding populations, while others are simulated to stress-test the software under controlled conditions. All datasets are stored in either `.csv` or `.vcf` format and come pre-processed to be immediately usable within the `mappoly2` workflow.
+
+These datasets will be referenced throughout the book to demonstrate `mappoly2`'s core workflows such as genotype filtering, recombination fraction estimation, map construction, and haplotype phasing.
+
+---
+
+### Overview of Example Datasets
+
+The table below summarizes the main datasets available in `mappoly2data`, organized by species, ploidy, number of individuals, and other characteristics. Each dataset contains dosage information for parents and offspring, marker metadata (chromosome, position, reference/alternate alleles), and pedigree structure (when applicable).
+
+#### Dataset Descriptions
+
+* Rose (2x): Diploid F1 population (J14-3 × PH), 138 individuals, 9801 SNPs, 6 chromosomes
+* Alfalfa F1 (4x): I195 × J432, 184 individuals, 2795 SNPs, 8 chromosomes
+* Alfalfa BC (4x): I195 × F1.85.209, 93 individuals, 1923 SNPs, 8 chromosomes
+* Alfalfa Multi-pop (4x): Combined pedigree of I195, J432, F1.85.209; 277 individuals, 2949 SNPs, 8 chromosomes
+* Potato (4x): Atlantic × B1829-5, 156 individuals, 6511 SNPs, 12 chromosomes
+* Simulated (mixed): Six founders (ploidies: 4, 2, 4, 2, 4, 4), 1200 individuals, 5500 SNPs, 3 chromosomes
+* Sweetpotato (6x): Beauregard × Tanzania, 315 individuals, 57202 SNPs from 15 chromosomes (5 shown)
+
+#### Summary Table
+
+|             |   rose (2x)    | alfalfa\_f1 (4x) | alfalfa\_bc (4x) | alfalfa (multi) |  potato (4x)  |  simulated (mixed) | sweetpotato (6x) |
+| ----------- | :-----------:  | :--------------: | :--------------: | :-------------: | :-----------: | :----------------: | :--------------: |
+| Individuals |      138       |        184       |        93        |       277       |      156      |        1200        |        315       |
+| Markers     |      9801      |       2795       |       1923       |       2949      |      6511     |        5500        |       57202      |
+| Chromosomes |       7        |         8        |         8        |        8        |       12      |          3         |         5        |
+| Population  | Biparental F1  |   Biparental F1  |     Backcross    | Multipopulation | Biparental F1 | Simulated Multipop |   Biparental F1  |
+| Ploidies    |    2x × 2x     |      4x × 4x     |      4x × 4x     |     4x mixed    |    4x × 4x    |     mixed (2–4)    |      6x × 6x     |
+| Reference   |[@gigaRose2024] | [@zhaoAlfalfa2023]| [@zhaoAlfalfa2023]| [@zhaoAlfalfa2023]|[@pereiraPotato2021]| |[@mollinariSP2020]|
+
+In the next chapter, we will describe how to load and explore these datasets in R, including how to convert raw genotype tables into `mappoly2`-ready objects and how to inspect their structure before performing analyses.

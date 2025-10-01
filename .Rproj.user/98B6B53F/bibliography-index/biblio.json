@@ -1,0 +1,174 @@
+{
+    "sources": [
+        {
+            "DOI": "10.46265/genresj.EMOR6509",
+            "author": [
+                {
+                    "family": "Zhao",
+                    "given": "Xue"
+                },
+                {
+                    "family": "Blankenship",
+                    "given": "Phillip"
+                },
+                {
+                    "literal": "others"
+                }
+            ],
+            "container-title": "GENES",
+            "id": "zhaoAlfalfa2023",
+            "issue": "3",
+            "issued": {
+                "date-parts": [
+                    [
+                        2023
+                    ]
+                ]
+            },
+            "title": "Genotyping-by-target sequencing enables high-resolution mapping in tetraploid alfalfa",
+            "type": "article-journal",
+            "volume": "14"
+        },
+        {
+            "DOI": "10.1038/s41437-021-00416-x",
+            "author": [
+                {
+                    "family": "Pereira",
+                    "given": "Leandro"
+                },
+                {
+                    "family": "Mollinari",
+                    "given": "Marcelo"
+                },
+                {
+                    "literal": "others"
+                }
+            ],
+            "container-title": "Heredity",
+            "id": "pereiraPotato2021",
+            "issued": {
+                "date-parts": [
+                    [
+                        2021
+                    ]
+                ]
+            },
+            "page": "744-758",
+            "title": "Unraveling recombination landscapes in autotetraploid potato with high-density SNP arrays",
+            "type": "article-journal",
+            "volume": "126"
+        },
+        {
+            "DOI": "10.1093/gigascience/giad092",
+            "author": [
+                {
+                    "family": "Taniguti",
+                    "given": "Lucas M."
+                },
+                {
+                    "family": "Gitonga",
+                    "given": "Kerry"
+                },
+                {
+                    "literal": "others"
+                }
+            ],
+            "container-title": "GigaScience",
+            "id": "gigaRose2024",
+            "issued": {
+                "date-parts": [
+                    [
+                        2024
+                    ]
+                ]
+            },
+            "title": "A chromosome-scale genome assembly of diploid rose illuminates ornamental trait evolution",
+            "type": "article-journal",
+            "volume": "13"
+        },
+        {
+            "DOI": "10.1534/g3.119.400620",
+            "author": [
+                {
+                    "family": "Mollinari",
+                    "given": "Marcelo"
+                },
+                {
+                    "family": "Olukolu",
+                    "given": "Bode A."
+                },
+                {
+                    "literal": "others"
+                }
+            ],
+            "container-title": "G3: Genes|Genomes|Genetics",
+            "id": "mollinariSP2020",
+            "issue": "2",
+            "issued": {
+                "date-parts": [
+                    [
+                        2020
+                    ]
+                ]
+            },
+            "page": "481-497",
+            "title": "Unraveling the hexaploid sweetpotato inheritance by extensive SNP discovery and genotype calling",
+            "type": "article-journal",
+            "volume": "10"
+        },
+        {
+            "DOI": "10.1534/g3.119.400378",
+            "URL": "https://doi.org/10.1534/g3.119.400378",
+            "author": [
+                {
+                    "family": "Mollinari",
+                    "given": "Marcelo"
+                },
+                {
+                    "family": "Garcia",
+                    "given": "Antonio Augusto Franco"
+                }
+            ],
+            "container-title": "G3 Genes|Genomes|Genetics",
+            "id": "Mollinari2019",
+            "issued": {
+                "date-parts": [
+                    [
+                        2019
+                    ]
+                ]
+            },
+            "page": "3297-3314",
+            "title": "Linkage analysis and haplotype phasing in experimental autopolyploid populations with high ploidy level using hidden markov models",
+            "type": "article-journal",
+            "volume": "9"
+        },
+        {
+            "DOI": "10.1109/5.18626",
+            "ISSN": "00189219",
+            "URL": "http://ieeexplore.ieee.org/document/18626/",
+            "author": [
+                {
+                    "family": "Rabiner",
+                    "given": "L. R."
+                }
+            ],
+            "container-title": "Proceedings of the IEEE",
+            "id": "Rabiner1989a",
+            "issued": {
+                "date-parts": [
+                    [
+                        1989
+                    ]
+                ]
+            },
+            "page": "257-286",
+            "title": "A tutorial on hidden markov models and selected applications in speech recognition",
+            "type": "article-journal",
+            "volume": "77"
+        }
+    ],
+    "project_biblios": [
+        "references.bib"
+    ]
+}

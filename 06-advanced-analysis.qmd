@@ -1,0 +1,19 @@
+# Advanced Analysis
+
+Topics covered here include:
+
+- Integrating multiple full‑sib families  
+- Handling mixed‑ploidy populations  
+- Modeling genotype errors  
+- Extracting genotype probabilities for QTL mapping  
+- Custom phasing strategies
+
+Placeholder sections are provided below—expand as you develop your pipelines.
+
+## Multi‑Family Integration
+
+_Coming soon._
+
+## Mixed‑Ploidy Support
+
+_Coming soon._

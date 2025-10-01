@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Data Input and Pre-processing – The mappoly2 Manual</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-workflow.html" rel="next">
+<link href="./03-installation.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d78c0a9dc6849c1cb7d55fabc87c7b4c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-data-input.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Input and Pre-processing</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">The mappoly2 Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-theoretical-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Theoretical Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Getting Started with <code>mappoly2</code> and the Companion Data Package</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-data-input.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Input and Pre-processing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Basic Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-advanced-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Advanced Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Visualization and Interpretation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Case Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Performance and Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">FAQ and Troubleshooting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Appendix</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#types-of-populations-accepted" id="toc-types-of-populations-accepted" class="nav-link active" data-scroll-target="#types-of-populations-accepted"><span class="header-section-number">5.1</span> Types of populations accepted</a></li>
+  <li><a href="#genotype-data-for-biparental-populations" id="toc-genotype-data-for-biparental-populations" class="nav-link" data-scroll-target="#genotype-data-for-biparental-populations"><span class="header-section-number">5.2</span> Genotype Data for Biparental Populations</a>
+  <ul class="collapse">
+  <li><a href="#csv-file-structure-for-biparental-populations" id="toc-csv-file-structure-for-biparental-populations" class="nav-link" data-scroll-target="#csv-file-structure-for-biparental-populations"><span class="header-section-number">5.2.1</span> CSV File Structure for Biparental Populations</a></li>
+  <li><a href="#reading-genotype-data-from-vcf-files" id="toc-reading-genotype-data-from-vcf-files" class="nav-link" data-scroll-target="#reading-genotype-data-from-vcf-files"><span class="header-section-number">5.2.2</span> Reading Genotype Data from VCF Files</a></li>
+  </ul></li>
+  <li><a href="#subsetting-and-merging-biparental-datasets" id="toc-subsetting-and-merging-biparental-datasets" class="nav-link" data-scroll-target="#subsetting-and-merging-biparental-datasets"><span class="header-section-number">5.3</span> Subsetting and Merging Biparental Datasets</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Input and Pre-processing</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This chapter describes the file formats accepted by <code>mappoly2</code>, explains how to transform raw genotyping data into analysis‑ready objects, and introduces the companion dataset package <code>mappoly2data</code>. You will learn how to prepare, import, and explore your data using both console summaries and informative diagnostic plots.</p>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Identify the structure and formatting requirements for genotype and pedigree input files<br>
+</li>
+<li>Load and validate biparental and multiparental genotype data from CSV and VCF formats<br>
+</li>
+<li>Assess and interpret data summaries and visualizations to evaluate marker quality, missing data, dosage distributions, and genome organization</li>
+</ul>
+<section id="types-of-populations-accepted" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="types-of-populations-accepted"><span class="header-section-number">5.1</span> Types of populations accepted</h2>
+<p><code>mappoly2</code> supports both <strong>biparental</strong> and <strong>multiparental</strong> populations. Biparental populations consist of individuals derived from a single cross between two known parents. Although the term <em>multiparental</em> can describe a range of complex pedigree structures, in the context of <code>mappoly2</code>, it specifically refers to collections of <strong>full-sib families</strong> that share one or more common parents.</p>
+<p>In typical use, the software is designed for either biparental populations or these interconnected full-sib families. However, under certain assumptions, it is possible to analyze multiple full-sib families that do not share any parents. In this case, each meiosis is treated as an independent realization of recombination, effectively sampling from a broader genetic pool representative of the species or a founder population. Whether this assumption holds depends on the biological context and the objectives of the analysis.</p>
+<p>A central feature of <code>mappoly2</code> is its ability to <strong>infer parental phases</strong> directly from offspring genotypes. Rather than requiring phased parental haplotypes as input, the software estimates them based on the segregation patterns observed across the progeny. This inference relies on having a <strong>sufficient number of individuals</strong> in each full-sib family to capture informative recombination events.</p>
+<p>The number of individuals required depends on both the <strong>ploidy level</strong> and the <strong>quality of the genotype data</strong>:</p>
+<ul>
+<li>In diploid populations, accurate phasing can often be achieved with as few as 10 individuals per family.</li>
+<li>In tetraploid populations, more offspring are typically needed to resolve the increased complexity.</li>
+<li>For hexaploids and higher ploidy levels, the phasing challenge becomes even greater, requiring larger sample sizes and cleaner data.</li>
+</ul>
+<p>It is also important to account for genotyping quality. In a hypothetical scenario with no genotyping errors, recombination and phase estimation would be highly accurate. However, in real datasets, uncertainty increases with ploidy due to more complex dosage states and a higher likelihood of miscalls. Therefore, <strong>high-quality, well-calibrated genotype calls</strong> are especially critical when working with polyploids, and essential when analyzing species at higher ploidy levels. Now, let us see how to load biparental data using both CSV and VCF formats, as well as multiparental data using a combination of CSV genotype files and pedigree information.</p>
+</section>
+<section id="genotype-data-for-biparental-populations" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="genotype-data-for-biparental-populations"><span class="header-section-number">5.2</span> Genotype Data for Biparental Populations</h2>
+<p>When working with biparental populations in <code>mappoly2</code>, two file formats are supported: <strong>CSV</strong> and <strong>VCF</strong>. Because these populations result from a single cross between two known parents, there is no need to provide a pedigree file. Instead, the genotype information alone is sufficient to reconstruct inheritance patterns and estimate recombination. The package provides two dedicated functions for importing this data: <code>read_biparental_geno_csv()</code> for CSV-formatted dosage matrices and <code>read_biparental_geno_vcf()</code> for VCF files generated by variant calling pipelines.</p>
+<section id="csv-file-structure-for-biparental-populations" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="csv-file-structure-for-biparental-populations"><span class="header-section-number">5.2.1</span> CSV File Structure for Biparental Populations</h3>
+<p>The function <code>read_biparental_geno_csv()</code> expects your file to be organized in a specific way. Each row represents a genetic marker, and the columns should appear in this order:</p>
+<ol type="1">
+<li><strong>Marker name</strong></li>
+<li><strong>Dosage in Parent 1</strong></li>
+<li><strong>Dosage in Parent 2</strong></li>
+<li><strong>Chromosome</strong> (can be <code>NA</code> if unknown, but the column must be present)</li>
+<li><strong>Genomic position</strong> (also optional in terms of content, but must be present)</li>
+<li><strong>Alternate allele</strong></li>
+<li><strong>Reference allele</strong></li>
+<li>onward: <strong>Dosages for each offspring individual</strong></li>
+</ol>
+<p>After the first seven columns describing the markers and parents, each remaining column corresponds to one of the offspring. Here is an example of the data we are going to read in the next section:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/potato_csv.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Missing values should be represented as <code>NA</code>. While the function attempts to identify the appropriate columns by name, it is strongly recommended to follow the column format shown above to avoid parsing issues. If chromosome or position information is not available, those columns must still be included and filled with <code>NA</code>. In such cases, the markers will be considered unordered, and their order must be inferred during map construction.</p>
+<p>When chromosome and position data are provided, <code>mappoly2</code> will use them by default to organize the markers—first by chromosome, then by genomic position. However, even when reference genome coordinates are available, it is good practice to perform <strong>de novo marker ordering</strong> during map construction. This enables a direct comparison between the genetically inferred marker order and the physical order from the genome, helping to identify potential discrepancies such as inversions, misassemblies, or structural rearrangements. This is especially important when working with related genomes or recently assembled references. We will explore these considerations in more detail in upcoming sections.</p>
+<p>To demonstrate how <code>read_biparental_geno_csv()</code> works, we’ll use a dataset included in the companion package <code>mappoly2data</code>. Although this dataset is already available as a preloaded R object (<code>mappoly2data::potato</code>), our goal here is to show how you would import your <strong>own</strong> CSV file. For that reason, we will simulate the full process by locating and reading the original CSV file that the <code>potato</code> object was built from.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>potato.file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/potato/potato.csv"</span>, <span class="at">package =</span> <span class="st">"mappoly2data"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This line uses <code>system.file()</code> to find a file that’s bundled inside an installed R package. We’re asking it to locate <code>"potato.csv"</code> inside the <code>"extdata/potato"</code> folder that comes with the <code>mappoly2data</code> package. The result is the full file path to the example dataset.</p>
+<p>Now we can read the data:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>potato <span class="ot">&lt;-</span> <span class="fu">read_biparental_geno_csv</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">file.in    =</span> potato.file,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ploidy.p1  =</span> <span class="dv">4</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ploidy.p2  =</span> <span class="dv">4</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">name.p1    =</span> <span class="st">"Atlantic"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">name.p2    =</span> <span class="st">"B1829-5"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This function call tells <code>mappoly2</code> where to find the input CSV file, the ploidy level of each parent (in this case, both are tetraploid with ploidy = 4), and the names of the two parents, which are used in summaries and plots. If you don’t explicitly provide the parent names using the <code>name.p1</code> and <code>name.p2</code> arguments, the function will try to infer them from the column names in positions 6 and 7.</p>
+<p>By default, <code>read_biparental_geno_csv()</code> applies two filters to help clean the dataset: it removes markers with unexpected dosage combinations (<code>filter.non.conforming = TRUE</code>) and also filters out redundant markers (<code>filter.redundant = TRUE</code>), which are common in dense genotyping datasets. Additionally, if <code>reorder = TRUE</code>, the function will sort the markers by chromosome and genomic position to improve readability, especially in plots.</p>
+<p>When <code>verbose = TRUE</code> (which is the default), the function prints useful summary messages to the console as it processes the data—giving you immediate feedback about the dataset’s structure and any filtering steps that were applied:</p>
+<pre><code>Reading data:
+    Ploidy level of Atlantic : 4 
+    Ploidy level of B1829-5 : 4 
+    Number of individuals: 156 
+    Number of markers: 6511 
+    Number of informative markers: 6511 (100%)
+    Chromosome information is available.
+    Position information is available.
+Filtering non-conforming markers...
+Filtering redundant markers...
+Data processing complete.</code></pre>
+<p>This console output confirms successful data import, provides quick insight into the dataset’s size and structure, and summarizes filtering actions applied during initial processing. The result is a <code>mappoly2.data</code> object that holds all the information needed for further analysis. After reading the dataset, it’s important to explore both textual and visual summaries to assess its structure and quality. You can print a summary of the imported object using:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>potato</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Ploidy level of Atlantic:  4
+     Ploidy level of B1829-5:   4
+     No. individuals:           156
+     No. unique markers:        6511
+     Percentage of redundant:   0 %
+     Percentage of missing:     4.4 %
+     Chromosome info:           available
+     Genome position:           available
+     Recombination farction:    unavailable</code></pre>
+</div>
+</div>
+<p>To get a more detailed look at the dataset, you can use the command <code>print(potato, detailed = TRUE)</code>. This will display key information such as the ploidy levels of each parent, the number of individuals and unique markers, and the proportion of missing and redundant data. It also reports whether chromosome and position information is available, how markers are distributed across chromosomes, and the frequencies of observed parental dosage combinations. Altogether, this summary helps confirm that the data was read correctly and gives you an initial sense of its structure, completeness, and overall quality.</p>
+<p>To get a visual overview of the dataset, simply run <code>plot(potato)</code>. This function generates a multi-panel diagnostic plot that provides a concise summary of the dataset’s structure and quality. At the center is a color-coded tile plot showing dosage values for each individual across all markers. The top panel displays a bar plot of −log₁₀(p) values from chi-square tests evaluating Mendelian segregation for each marker—where values close to zero indicate perfect segregation, as expected. On the left, a bar plot summarizes the frequency of parental dosage combinations. The right panel presents basic dataset statistics along with filtering categories, which will be populated once marker and individual screening procedures are applied. This visualization helps you quickly detect missing data, segregation deviations, and variation in marker informativeness—guiding the next steps in filtering and map construction.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(potato)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04-data-input_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="reading-genotype-data-from-vcf-files" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="reading-genotype-data-from-vcf-files"><span class="header-section-number">5.2.2</span> Reading Genotype Data from VCF Files</h3>
+<p>If your genotyping data is in VCF (Variant Call Format) version 4.0 or higher, <code>mappoly2</code> provides a convenient way to import it using the function <code>read_biparental_geno_vcf()</code>. This function is specifically designed for biparental populations and works well with VCFs produced by polyploid-aware variant callers, which provide dosage and depth information.</p>
+<p>Let’s walk through a real example using hexaploid sweetpotato data. The file comes bundled with the <code>mappoly2data</code> package:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>file.in <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/sweetpotato/sweetpotato_chr1.vcf.gz"</span>, <span class="at">package =</span> <span class="st">"mappoly2data"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sweetpotato <span class="ot">&lt;-</span> <span class="fu">read_biparental_geno_vcf</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">file.in         =</span> file.in,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ploidy.p1       =</span> <span class="dv">6</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">name.p1         =</span> <span class="st">"Beauregard"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">name.p2         =</span> <span class="st">"Tanzania"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">min.av.depth    =</span> <span class="dv">20</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading data...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Scanning file to determine attributes.
+File attributes:
+  meta lines: 8
+  header_line: 9
+  variant count: 7301
+  column count: 326
+
+Meta line 8 read in.
+All meta lines processed.
+gt matrix initialized.
+Character matrix gt created.
+  Character matrix gt rows: 7301
+  Character matrix gt cols: 326
+  skip: 0
+  nrows: 7301
+  row_num: 0
+
+Processed variant 1000
+Processed variant 2000
+Processed variant 3000
+Processed variant 4000
+Processed variant 5000
+Processed variant 6000
+Processed variant 7000
+Processed variant: 7301
+All variants processed
+Processing genotypes...
+Done processing genotypes.
+Reading data:
+    Ploidy level of Beauregard : 6 
+    Ploidy level of Tanzania : 6 
+    Number of individuals: 315 
+    Number of markers: 5514 
+    Number of informative markers: 5514 ( 100 %)
+    Chromosome information is available.
+    Position information is available.
+Filtering non-conforming markers...
+Filtering redundant markers...
+Data processing complete.</code></pre>
+</div>
+</div>
+<p>Here, we’re specifying the file location and that both parents are hexaploid (ploidy = 6). We’re also naming the parents—these names will be used in summary outputs and plots. The <code>min.av.depth</code> argument helps us filter out markers that have low average sequencing depth, which tend to be less reliable. The <code>read_biparental_geno_vcf()</code> function comes with a number of arguments that let you tailor the import process to your data:</p>
+<ul>
+<li><code>file.in</code>: the path to your VCF file (compressed <code>.vcf.gz</code> format is recommended)</li>
+<li><code>ploidy.p1</code>, <code>ploidy.p2</code>: the ploidy levels for each parent (if both are the same, you can just set <code>ploidy.p1</code>)</li>
+<li><code>name.p1</code>, <code>name.p2</code>: names of the two parents</li>
+<li><code>name.offspring</code>: optional vector of names for the offspring</li>
+<li><code>filter.non.conforming</code>: removes markers with genotypes that don’t conform to expected segregation patterns</li>
+<li><code>filter.redundant</code>: removes duplicate markers, which are common in dense datasets</li>
+<li><code>verbose</code>: if <code>TRUE</code>, prints helpful messages during the import</li>
+<li><code>min.gt.depth</code>: sets a minimum read depth for accepting a genotype call</li>
+<li><code>min.av.depth</code>: filters out markers with low average depth across individuals</li>
+<li><code>max.missing</code>: sets the maximum allowed proportion of missing data per marker</li>
+</ul>
+<p>Just like with CSV files, the result is a <code>mappoly2.data</code> object that’s ready for filtering, visualization, and map construction. This approach is especially useful when working with high-throughput sequence data and higher-ploidy crops like sweetpotato.</p>
+</section>
+</section>
+<section id="subsetting-and-merging-biparental-datasets" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="subsetting-and-merging-biparental-datasets"><span class="header-section-number">5.3</span> Subsetting and Merging Biparental Datasets</h2>
+<p>In practice, there are many reasons why you might want to work with just a portion of your data. Whether you’re testing a method, exploring a small region of the genome, or combining multiple experiments, <code>mappoly2</code> provides tools to extract subsets and merge them back together with minimal friction.</p>
+<p>Let’s start with subsetting. Using the <code>subset()</code> function, we can randomly sample a defined number of markers and individuals. In the example below, we take the original <code>potato</code> dataset and extract 700 markers and 10 individuals:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">subset</span>(potato, <span class="at">type =</span> <span class="st">"marker"</span>, <span class="at">n =</span> <span class="dv">700</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">subset</span>(x1, <span class="at">type =</span> <span class="st">"individual"</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04-data-input_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The <code>subset()</code> function supports both random sampling and user-defined selection. You can choose to sample by proportion (perc) or by absolute number (n), or provide explicit names using <code>select.mrk</code> for markers and <code>select.ind</code> for individuals. These options are helpful when you want full control over which parts of the data are used — for example, if you want to include specific individuals or markers of known interest. To ensure consistent results when sampling randomly, you can set the <code>seed</code> argument. This makes the function return the same subset every time you run the code — very useful for reproducible analyses or when preparing examples for teaching or documentation. We then repeat this process to create two additional subsets with different sampling parameters:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">subset</span>(potato, <span class="at">type =</span> <span class="st">"marker"</span>, <span class="at">n =</span> <span class="dv">500</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">subset</span>(x2, <span class="at">type =</span> <span class="st">"individual"</span>, <span class="at">n =</span> <span class="dv">100</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fu">subset</span>(potato, <span class="at">type =</span> <span class="st">"marker"</span>, <span class="at">n =</span> <span class="dv">400</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fu">subset</span>(x3, <span class="at">type =</span> <span class="st">"individual"</span>, <span class="at">n =</span> <span class="dv">100</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Each of these smaller datasets may include overlapping or unique individuals and markers. Now let’s merge them into a single dataset:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">merge_datasets</span>(x1, x2, x3, <span class="at">filter.redundant =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04-data-input_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The function <code>merge_datasets()</code> handles all the heavy lifting for you. It begins by checking whether the input objects are valid <code>mappoly2.data</code> objects. If only one is passed, it returns it with a gentle warning. For multiple datasets, it merges them pairwise using an internal function. During this process, <code>mappoly2</code> takes care of aligning the markers and individuals, ensuring consistency across datasets. If it finds any markers with the same name but conflicting parental dosages, those are automatically discarded and reported to the user. It then constructs a new dosage matrix that includes all individuals and all valid markers, filling in <code>NA</code> where data is missing. The resulting data is ordered by chromosome and genomic position to keep everything structured. Depending on the parameters, the merged data may also be filtered. If <code>filter.redundant = TRUE</code>, duplicated markers are removed, helping to reduce redundancy and noise in downstream analyses.</p>
+<p>Finally, the function updates internal quality metrics — including missing data rates and chi-square p-values for Mendelian segregation — and attaches a small metadata table summarizing what changed during the merge. This includes the number of markers and individuals before and after merging, and whether filtering was applied. In short, <code>merge_datasets()</code> gives you a clean, combined dataset with consistent formatting, up-to-date quality metrics, and a clear record of how it was built.</p>
+<p>Bellow, there is some R code for the next part, screening QA/QC procedures. I want you. to write the next chapter using a three stage approach. TASKS: 1. Based on the code, and the style of the previous chapter “Data Input and Pre-processing” do your best to write a preliminary version of a chapter about screening QA/QC. Give it a appropriate name. 2. I will run this in R/quadro and will upload the results of the analysis to you. 3. You will re-write the chapter updating it with the analysis results.</p>
+<p>Here are the codes:</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-installation.html" class="pagination-link" aria-label="Getting Started with `mappoly2` and the Companion Data Package">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Getting Started with <code>mappoly2</code> and the Companion Data Package</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-workflow.html" class="pagination-link" aria-label="Basic Workflow">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Basic Workflow</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

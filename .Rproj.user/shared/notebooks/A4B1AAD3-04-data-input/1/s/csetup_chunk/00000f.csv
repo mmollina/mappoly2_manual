@@ -1,0 +1,7 @@
+"0","knitr::opts_chunk$set(echo = TRUE)"
+"0","require(mappoly2)"
+"2","G3;Loading required package: mappoly2
+g"
+"0","require(mappoly2data)"
+"2","G3;Loading required package: mappoly2data
+g"

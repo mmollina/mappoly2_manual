@@ -1,0 +1,37 @@
+# Introduction
+
+## Purpose and Scope
+
+Genetic mapping has served as a cornerstone of genetic analysis since its inception. As discussed by Mollinari et al. (2020), a genetic map transcends a mere linear ordering of genetic markers within linkage groups; it embodies a deeper statement about inheritance patterns that dictate genome transmission from parents to offspring. While initial methodologies primarily addressed diploid organisms, the field has progressively evolved to address the greater complexity inherent in polyploid species. These species, characterized by multiple homologous chromosome sets and intricate inheritance mechanisms, present unique challenges that necessitate advanced computational and statistical methodologies.
+
+This manual introduces the R package **mappoly2**, a robust and versatile solution tailored for genetic mapping in outcrossing diploids and autopolyploid organisms. Specifically designed for populations originating from one or multiple full-sib families, **mappoly2** offers an extensive toolkit centered around hidden Markov models (HMMs). It enables users to estimate recombination fractions, determine linkage phases, and accurately reconstruct haplotypes.
+
+The manual is structured with clear objectives in mind. Firstly, it aims to equip readers with the practical skills needed to construct their own genetic maps and apply these maps effectively in downstream genetic analyses—whether QTL mapping, GWAS, or genomic selection. A dedicated chapter will thoroughly cover these applications.
+
+Secondly, this manual serves as an educational resource, guiding readers through foundational and advanced concepts in genetic mapping. Although the underlying general model discussed herein may at times appear statistically rigorous, the emphasis remains on clarity and conceptual understanding. I will consistently highlight the underlying logic and practical insights accumulated over years of experience in genetic mapping research.
+
+Recognizing that some users prefer straightforward, ready-to-run scripts to quickly obtain analytical results, this manual provides such examples. Nevertheless, it is important to acknowledge from experience that real-world genetic mapping often demands deeper engagement than simple script execution. If these scripts perfectly suit your dataset, you are fortunate indeed to have textbook-quality data. Otherwise, the provided scripts serve as invaluable learning tools, allowing users to proceed step-by-step, consulting specific sections of this manual for detailed explanations and support.
+
+With this comprehensive yet practical approach, I invite you to explore genetic mapping through the lens presented in this manual, encouraging insights and connections to your research that extend beyond conventional analysis methods.
+
+## Mapping the Mosaic of Inheritance
+
+**I’m working on it, but the right phrasing hasn’t quite clicked yet.**
+
+## History and Evolution: From `MAPpoly` to `mappoly2`
+
+The original `MAPpoly` package was developed to meet the demand for genetic linkage analysis in biparental autotetraploid species. It introduced a robust framework that combines pairwise recombination fraction estimates with a multilocus hidden Markov model (HMM), enabling accurate sequential assignment of allelic variants to specific homologs. The derivation of the HMM is detailed in [@Mollinari2019], and procedures for estimating offspring genotype probabilities, reconstructing haplotypes, and characterizing preferential pairing profiles are presented in [@mollinariSP2020]. As the scope of polyploid research expanded to include a broader range of ploidy levels, more complex population structures, and larger datasets, new methodological and computational challenges emerged. These developments inspired the design of more flexible and scalable tools, building upon the foundation established by `MAPpoly`.
+
+To meet the growing demands of polyploid research and breeding applications, `mappoly2` was developed as a second-generation tool that extends and refines the capabilities of its predecessor. Designed specifically for constructing genetic maps in interconnected full-sib autopolyploid families, `mappoly2` offers robust support for ploidy levels 2, 4, and 6—including mixed-ploidy populations. It features a modular, extensible architecture and has been optimized for performance, with computationally intensive components implemented in C++ to ensure efficient processing of large datasets. A key innovation is the construction of separate parental maps using a multilocus Hidden Markov Model (HMM), followed by a recombination step to produce a joint map that incorporates all informative markers. In addition to algorithmic enhancements, `mappoly2` emphasizes usability, with improvements to visualization and accessibility. It is also designed with potential integration into R Shiny applications in mind, paving the way for an intuitive, interactive interface tailored to the needs of researchers and breeders working with complex polyploid populations.
+
+## Key Features of `mappoly2`
+
+-   Support for even ploidy level (e.g., 2x, 4x, 6x), including mixed-ploidy populations
+-   Native handling of interconnected multi-family designs
+-   Efficient map construction using multilocus Hidden Markov models (HMMs)
+-   Genotype probability estimation and haplotype phasing
+-   High-performance computing with core routines implemented in C++
+-   Parallel processing capabilities for large-scale datasets
+-   Flexible input support (CSV, VCF, and pedigree files)
+-   Built-in functions for publication-quality plots and visual diagnostics
+-   Designed for seamless integration with R Shiny for interactive analyses

@@ -1,0 +1,2360 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  11pt]{scrbook}
+\usepackage{xcolor}
+\usepackage[top = 30mm,left = 20mm,right = 20mm,bottom =
+30mm,heightrounded]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.33,0.33}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.42,0.45,0.49}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.36,0.77}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.01,0.18,0.38}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.42,0.45,0.49}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.42,0.45,0.49}{#1}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.00,0.36,0.77}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{#1}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.36,0.77}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.42,0.45,0.49}{#1}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.33,0.33}{\underline{#1}}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{\textbf{#1}}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.36,0.77}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.44,0.26,0.76}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.01,0.18,0.38}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.42,0.45,0.49}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{#1}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.14,0.16,0.18}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.14,0.16,0.18}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.44,0.26,0.76}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.84,0.23,0.29}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.42,0.45,0.49}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.00,0.36,0.77}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.01,0.18,0.38}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.01,0.18,0.38}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.89,0.38,0.04}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.01,0.18,0.38}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{1.00,0.33,0.33}{#1}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The mappoly2 Manual},
+  pdfauthor={Marcelo Mollinari},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{The mappoly2 Manual}
+\author{Marcelo Mollinari}
+\date{2024-12-31}
+\begin{document}
+\frontmatter
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\mainmatter
+\bookmarksetup{startatroot}
+
+\chapter{Preface}\label{preface}
+
+Welcome to \textbf{mappoly2}---your complete, hands-on guide to
+constructing multilocus genetic maps for diploid and polyploid
+outcrossing populations in R. This manual is designed to support
+students, researchers, and plant breeders in generating efficient,
+scalable, and interpretable linkage maps using the extended MAPpoly
+framework. It includes functionality for multi-parent populations and
+mixed ploidy levels. Whether you're building your first genetic map or
+developing new statistical models for discovery or prediction in
+polyploids, this manual offers step-by-step guidance, theoretical
+background, practical code examples, and case studies based on
+real-world datasets.
+
+I spent considerable time reflecting on how best to structure this
+manual. While several excellent software tools exist for polyploid
+mapping and haplotype inference, theoretical foundations are often
+fragmented across publications. For students or researchers entering the
+world of polyploid genetics, this can make it challenging to grasp even
+the basics. My goal is to guide readers through the entire map
+construction process while clearly explaining the theory operating
+behind the scenes.
+
+The manual follows a logical progression: loading data, quality control
+and filtering, pairwise recombination fraction estimation and linkage
+phase, marker ordering, multilocus map reconstruction, recombination
+fraction and phase re-estimation, haplotype inference in offspring based
+on parental haplotypes, and finally, challenges specific to
+polyploids---such as preferential pairing and assessment of meiotic
+configurations.
+
+Because polyploids bring unique considerations, a few key assumptions
+and limitations should be addressed upfront:
+
+First, \textbf{mappoly2} (and its predecessor \textbf{MAPpoly}) does
+\textbf{not model double reduction}. As a result, marker configurations
+in offspring that arise due to double reduction (e.g., both parents have
+genotype \emph{Aaaa}, and the offspring has \emph{AAAa}) are treated as
+missing data. This may lead to some loss of information, particularly in
+haplotype reconstruction for affected individuals. For a detailed
+discussion, see Mollinari and Garcia (2019) and Zheng et al.~(2020).
+
+Second, \textbf{mappoly2} does not take \textbf{preferential pairing} as
+a user-defined input. This relates to the distinction between
+\textbf{autopolyploids} and \textbf{allopolyploids}:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Autopolyploids} result from genome duplication within a species
+  and typically show random (polysomic) chromosome pairing during
+  meiosis.
+\item
+  \emph{Allopolyploids} arise from hybridization between different
+  species and often exhibit preferential (disomic) pairing between
+  homologous chromosomes from the same subgenome.
+\end{itemize}
+
+Although preferential pairing is not modeled explicitly,
+\textbf{mappoly2} is robust to a moderate degree of preferentiality,
+which can be estimated \emph{a posteriori}. Mollinari and Garcia (2019)
+provide simulation results showing how different levels of preferential
+pairing affect mapping accuracy. For cases of \emph{complete}
+preferential pairing---such as in wheat (a classic allopolyploid)---the
+observed segregation may resemble diploid behavior, and
+\textbf{mappoly2} can be used accordingly.
+
+\section{Chapter Overview}\label{chapter-overview}
+
+This manual is organized as follows:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Introduction to Genetic Mapping} Concepts and historical
+  context, with a focus on polyploid-specific challenges.
+\item
+  \textbf{Theoretical Foundations} Formal derivation of recombination
+  models, HMM frameworks, and algorithmic strategies.
+\item
+  \textbf{Data Input and Preprocessing} Accepted formats, genotype
+  calling, and preparation of analysis-ready datasets.
+\item
+  \textbf{Quality Control and Filtering} Diagnostic plots, filtering
+  routines, and redundancy checks.
+\item
+  \textbf{Pairwise Recombination and Linkage Phase Estimation}
+  Algorithms for recombination estimation and phase resolution between
+  marker pairs.
+\item
+  \textbf{Marker Ordering} Methods and heuristics for constructing
+  initial linkage group orderings.
+\item
+  \textbf{Multilocus Map Construction} HMM-based inference and
+  re-estimation of recombination and linkage phase.
+\item
+  \textbf{Haplotype Inference in Offspring} Inference of transmission
+  probabilities and graphical representation of inheritance.
+\item
+  \textbf{Polyploid-Specific Analyses} Preferential pairing, assessment
+  of multivalent formation, and meiotic modeling.
+\item
+  \textbf{Case Studies} Real-world examples to demonstrate the practical
+  use of the package.
+\item
+  \textbf{Appendix: Quick Start Guide} For experienced users needing to
+  build a map quickly.
+\end{enumerate}
+
+\section{Citing mappoly2}\label{citing-mappoly2}
+
+If you use \textbf{mappoly2} in your research, please cite the following
+publication(s):
+
+\emph{{[}To be completed with citation information, e.g., Mollinari et
+al., in prep / 2025{]}}
+
+\section{Contact and Contributions}\label{contact-and-contributions}
+
+This project is under active development. Feedback, bug reports, and
+contributions are welcome.
+
+GitHub: \url{https://github.com/mmollinari/mappoly2} Author: Marcelo
+Mollinari (NC State University)
+
+\bookmarksetup{startatroot}
+
+\chapter{Introduction}\label{introduction}
+
+\section{Purpose and Scope}\label{purpose-and-scope}
+
+Genetic mapping has served as a cornerstone of genetic analysis since
+its inception. As discussed by Mollinari et al.~(2020), a genetic map
+transcends a mere linear ordering of genetic markers within linkage
+groups; it embodies a deeper statement about inheritance patterns that
+dictate genome transmission from parents to offspring. While initial
+methodologies primarily addressed diploid organisms, the field has
+progressively evolved to address the greater complexity inherent in
+polyploid species. These species, characterized by multiple homologous
+chromosome sets and intricate inheritance mechanisms, present unique
+challenges that necessitate advanced computational and statistical
+methodologies.
+
+This manual introduces the R package \textbf{mappoly2}, a robust and
+versatile solution tailored for genetic mapping in outcrossing diploids
+and autopolyploid organisms. Specifically designed for populations
+originating from one or multiple full-sib families, \textbf{mappoly2}
+offers an extensive toolkit centered around hidden Markov models (HMMs).
+It enables users to estimate recombination fractions, determine linkage
+phases, and accurately reconstruct haplotypes.
+
+The manual is structured with clear objectives in mind. Firstly, it aims
+to equip readers with the practical skills needed to construct their own
+genetic maps and apply these maps effectively in downstream genetic
+analyses---whether QTL mapping, GWAS, or genomic selection. A dedicated
+chapter will thoroughly cover these applications.
+
+Secondly, this manual serves as an educational resource, guiding readers
+through foundational and advanced concepts in genetic mapping. Although
+the underlying general model discussed herein may at times appear
+statistically rigorous, the emphasis remains on clarity and conceptual
+understanding. I will consistently highlight the underlying logic and
+practical insights accumulated over years of experience in genetic
+mapping research.
+
+Recognizing that some users prefer straightforward, ready-to-run scripts
+to quickly obtain analytical results, this manual provides such
+examples. Nevertheless, it is important to acknowledge from experience
+that real-world genetic mapping often demands deeper engagement than
+simple script execution. If these scripts perfectly suit your dataset,
+you are fortunate indeed to have textbook-quality data. Otherwise, the
+provided scripts serve as invaluable learning tools, allowing users to
+proceed step-by-step, consulting specific sections of this manual for
+detailed explanations and support.
+
+With this comprehensive yet practical approach, I invite you to explore
+genetic mapping through the lens presented in this manual, encouraging
+insights and connections to your research that extend beyond
+conventional analysis methods.
+
+\section{Mapping the Mosaic of
+Inheritance}\label{mapping-the-mosaic-of-inheritance}
+
+\textbf{I'm working on it, but the right phrasing hasn't quite clicked
+yet.}
+
+\section{\texorpdfstring{History and Evolution: From \texttt{MAPpoly} to
+\texttt{mappoly2}}{History and Evolution: From MAPpoly to mappoly2}}\label{history-and-evolution-from-mappoly-to-mappoly2}
+
+The original \texttt{MAPpoly} package was developed to meet the demand
+for genetic linkage analysis in biparental autotetraploid species. It
+introduced a robust framework that combines pairwise recombination
+fraction estimates with a multilocus hidden Markov model (HMM), enabling
+accurate sequential assignment of allelic variants to specific homologs.
+The derivation of the HMM is detailed in (Mollinari \& Garcia, 2019),
+and procedures for estimating offspring genotype probabilities,
+reconstructing haplotypes, and characterizing preferential pairing
+profiles are presented in (Mollinari et al., 2020). As the scope of
+polyploid research expanded to include a broader range of ploidy levels,
+more complex population structures, and larger datasets, new
+methodological and computational challenges emerged. These developments
+inspired the design of more flexible and scalable tools, building upon
+the foundation established by \texttt{MAPpoly}.
+
+To meet the growing demands of polyploid research and breeding
+applications, \texttt{mappoly2} was developed as a second-generation
+tool that extends and refines the capabilities of its predecessor.
+Designed specifically for constructing genetic maps in interconnected
+full-sib autopolyploid families, \texttt{mappoly2} offers robust support
+for ploidy levels 2, 4, and 6---including mixed-ploidy populations. It
+features a modular, extensible architecture and has been optimized for
+performance, with computationally intensive components implemented in
+C++ to ensure efficient processing of large datasets. A key innovation
+is the construction of separate parental maps using a multilocus Hidden
+Markov Model (HMM), followed by a recombination step to produce a joint
+map that incorporates all informative markers. In addition to
+algorithmic enhancements, \texttt{mappoly2} emphasizes usability, with
+improvements to visualization and accessibility. It is also designed
+with potential integration into R Shiny applications in mind, paving the
+way for an intuitive, interactive interface tailored to the needs of
+researchers and breeders working with complex polyploid populations.
+
+\section{\texorpdfstring{Key Features of
+\texttt{mappoly2}}{Key Features of mappoly2}}\label{key-features-of-mappoly2}
+
+\begin{itemize}
+\tightlist
+\item
+  Support for even ploidy level (e.g., 2x, 4x, 6x), including
+  mixed-ploidy populations
+\item
+  Native handling of interconnected multi-family designs
+\item
+  Efficient map construction using multilocus Hidden Markov models
+  (HMMs)
+\item
+  Genotype probability estimation and haplotype phasing
+\item
+  High-performance computing with core routines implemented in C++
+\item
+  Parallel processing capabilities for large-scale datasets
+\item
+  Flexible input support (CSV, VCF, and pedigree files)
+\item
+  Built-in functions for publication-quality plots and visual
+  diagnostics
+\item
+  Designed for seamless integration with R Shiny for interactive
+  analyses
+\end{itemize}
+
+\bookmarksetup{startatroot}
+
+\chapter{Theoretical Foundations}\label{theoretical-foundations}
+
+The accurate analysis of polyploid genetic data requires a theoretical
+framework that accommodates the complexity of having more than two
+homologous chromosome sets. While diploid genetics has long been
+supported by well-established models and tools, the polyploid context
+introduces unique challenges related to allele dosage, pairing behavior,
+and recombination structure, all of which must be properly accounted for
+to make robust inferences about genotype, haplotype, and linkage.
+
+\subsection{The Basics of Genetic
+Mapping}\label{the-basics-of-genetic-mapping}
+
+Before diving into the specifics of polyploid genetics, we begin with
+the fundamental biological process that underpins genetic mapping:
+meiosis. Meiosis is the form of cell division that produces
+gametes---reproductive cells with half the chromosome number of the
+parent. A key feature of meiosis is crossing over, where homologous
+chromosomes exchange segments. These crossover events typically occur at
+random positions along the chromosome (with exceptions in regions like
+centromeres or telomeres), leading to new combinations of alleles. The
+core principle behind genetic mapping is that the probability of a
+recombination event between two loci increases with their physical
+distance. What allows us to build genetic maps is not the randomness of
+crossovers themselves, but rather the non-random association (or
+correlation) between genotypic states at different loci in the
+offspring. These statistical dependencies carry the signal we use to
+infer the order and distance of markers along the genome.
+
+To illustrate these principles, let's consider the classic back-cross
+experiment shown in the figure below. This example provides a visual
+foundation for how we identify recombinant individuals and estimate the
+frequency of recombination between two genetic markers.
+
+\begin{center}
+\includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{figures/Fig_1_backcross.png}
+\end{center}
+
+The figure begins with an initial cross between two homozygous parental
+lines, a dominant line \textbf{L₁} (\(AABB\)) and a recessive line
+\textbf{L₂} (\(aabb\)). This cross produces a heterozygous \textbf{F₁}
+generation, where all individuals have the genotype \(AaBb\). In this F₁
+individual, the alleles \(A\) and \(B\) are on the chromosome inherited
+from L₁, and alleles \(a\) and \(b\) are on the homologous chromosome
+from L₂. This arrangement is known as the \emph{coupling phase} or
+\emph{cis} configuration.
+
+The crucial step for mapping is the back-cross, where the heterozygous
+F₁ individual is crossed with the homozygous recessive parent, L₂.
+During meiosis in the F₁ parent, the homologous chromosomes replicate
+and pair up to form a bivalent. Two primary outcomes can occur with
+respect to the loci \(A\) and \(B\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{No Crossover:} If no crossover event occurs between the two
+  loci, the resulting chromatids will carry the original, or
+  \emph{parental}, allele combinations (\(AB\) and \(ab\)). When these
+  segregate into gametes and are fertilized by the \(ab\) gamete from
+  the L₂ parent, they produce non-recombinant offspring. In the diagram,
+  these are the \texttt{AaBb} and \texttt{aabb} progeny, highlighted in
+  the ``Non Recombinants'' box.
+\item
+  \textbf{Crossover:} If a single crossover occurs between the two loci,
+  the inner chromatids exchange segments. This creates two new,
+  \emph{recombinant} chromatids with allele combinations that differ
+  from the parental chromosomes (\(aB\) and \(Ab\)). These lead to
+  recombinant offspring (\texttt{aaBb} and \texttt{Aabb}), which are
+  grouped in the ``Recombinants'' box. The outer chromatids remain
+  non-recombinant.
+\end{enumerate}
+
+Because the L₂ parent contributes only the recessive \(ab\) gamete, the
+genotype of the offspring directly reveals the allele combination from
+the F₁ parent's gamete. By counting the number of recombinant and
+non-recombinant individuals in the progeny, we can estimate the
+recombination fraction (\(\hat{r}\)), which serves as a proxy for the
+genetic distance between the two loci.
+
+As the formula at the bottom of the figure shows, the recombination
+fraction is calculated by dividing the number of recombinant offspring
+by the total number of offspring. This fraction, \(\hat{r}\), is the
+fundamental data point for constructing a genetic map, directly linking
+the observable frequencies of offspring types to the unseen meiotic
+events. To make the concept of recombination frequency more concrete, we
+can examine a tangible example. The figure below illustrates the entire
+back-cross procedure, from the parental cross to the analysis of a small
+offspring population.
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/maize.png}
+\end{center}
+
+On the left, the experimental design is shown. A homozygous dominant
+parental line, \textbf{L₁} (\(AABB\)), is crossed with a homozygous
+recessive line, \textbf{L₂} (\(aabb\)), to produce a heterozygous
+\textbf{F₁} generation (\(AaBb\)). This F₁ plant is then back-crossed
+with the recessive parent L₂, resulting in a population of 10 offspring,
+labeled Ind 1 through Ind 10. On the right, the results of this
+experiment are summarized. The table lists the observed allele
+combination (or genotype) inherited from the heterozygous F₁ parent for
+each of the 10 individuals. Genotypes are visually classified for each
+marker in the two plots, with the numbers corresponding to the
+individual plants. From this data, we can identify which offspring
+resulted from a recombinant event. The parental, or non-recombinant,
+types are those that received either an \((A,B)\) or \((a,b)\) allele
+combination from the F₁ parent. The recombinant types are those that
+received a new combination, either \((A,b)\) or \((a,B)\).
+
+In this specific example, by examining the table of observed genotypes,
+we can see that Individual 3 has the genotype \((A,b)\) and Individual 7
+has the genotype \((a,B)\). These two individuals are the recombinants.
+The remaining eight individuals show parental genotypes. Therefore, the
+estimated recombination fraction, \(\hat{r}\), is calculated by dividing
+the number of recombinant offspring by the total population size. With 2
+recombinant individuals out of a total of 10, the calculation is:
+
+\[\hat{r} = 2 / 10 = 0.2\]
+
+This result suggests a recombination frequency of 20\% between Marker A
+and Marker B. This direct, data-driven estimation is the precursor to
+the more formal statistical methods used in genetic mapping.
+
+While counting offspring provides an intuitive way to estimate the
+recombination fraction, a more powerful and generalizable approach is to
+frame this problem within a statistical framework based on likelihood.
+We can think of the formation of each offspring as an independent trial,
+much like a coin toss experiment.
+
+In this analogy, each offspring can have one of two outcomes: it can be
+\textbf{recombinant} or \textbf{non-recombinant}. We can define the
+true, underlying recombination fraction as the parameter \(r\). This
+parameter \(r\) is then the probability of ``success'' in a single
+trial, where success is defined as observing a recombinant offspring.
+The probability of ``failure'' (observing a non-recombinant offspring)
+is therefore \(1-r\).
+
+Because each offspring is an independent event, the total number of
+recombinants, \(n_R\), observed in a population of size \(n\) follows a
+\textbf{binomial distribution}. The likelihood of observing exactly
+\(n_R\) recombinants and \(n_{NR}\) non-recombinants (where
+\(n = n_R + n_{NR}\)) for a given recombination fraction \(r\) is given
+by the binomial probability formula:
+
+\[L(r) = \binom{n}{n_R} r^{n_R} (1-r)^{n_{NR}}\]
+
+This likelihood function, \(L(r)\), gives us the total probability of
+observing our specific experimental outcome given a particular value for
+\(r\). Our goal is to find the value of \(r\) that makes our observed
+data the most probable. This value is the \textbf{maximum likelihood
+estimate} (MLE), denoted as \(\hat{r}\). It is found by maximizing the
+likelihood function:
+
+\[\hat{r} = \underset{r}{\operatorname{argmax}} L(r)\]
+
+While calculus can provide an exact solution, we can also find this
+maximum value numerically and visualize the result. The figure below
+shows a \textbf{grid search} approach. The likelihood function \(L(r)\)
+is calculated for a range of possible values of \(r\) (in this case,
+from 0.0 to 0.5) using our experimental data of 2 recombinants and 8
+non-recombinants.
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/MLE_grid.png}
+\end{center}
+
+Each point on the plot shows the probability of having observed our data
+if the corresponding value of \(r\) on the x-axis were the true
+recombination fraction. As the plot clearly illustrates, the likelihood
+function reaches its maximum value at the peak of the curve, which
+occurs precisely at \(r=0.2\). This graphical method provides a visual
+confirmation that \(r=0.2\) is the most plausible estimate for the
+recombination fraction given our data.
+
+For a binomial distribution, it is a well-established statistical result
+that the maximum likelihood estimate for the probability of success,
+\(r\), is simply the observed proportion of successes. This result is
+derived using calculus to find the peak of the likelihood function.
+
+The process involves finding the value of \(r\) that maximizes the
+likelihood function, which is achieved by taking the derivative of the
+function with respect to \(r\), setting it to zero, and solving for
+\(r\). To simplify the math, it is standard practice to maximize the
+natural logarithm of the likelihood function, called the log-likelihood,
+\(\ell(r)\). Since the logarithm is a monotonically increasing function,
+the value of \(r\) that maximizes \(L(r)\) also maximizes \(\ell(r)\).
+
+The log-likelihood for the binomial case is:
+
+\[\ell(r) = \log\binom{n}{n_R} + n_R \log(r) + n_{NR} \log(1-r)\]
+
+Next, we take the derivative of \(\ell(r)\) with respect to \(r\). The
+first term is a constant, so its derivative is zero.
+
+\[\frac{d\ell}{dr} = \frac{n_R}{r} - \frac{n_{NR}}{1-r}\]
+
+To find the maximum, we set this derivative to zero:
+
+\[\frac{n_R}{r} - \frac{n_{NR}}{1-r} = 0\]
+
+Solving for \(r\) gives us the maximum likelihood estimate, \(\hat{r}\):
+
+\[\frac{n_R}{\hat{r}} = \frac{n_{NR}}{1-\hat{r}}\]\[n_R(1-\hat{r}) = n_{NR}\hat{r}\]\[n_R - n_R\hat{r} = n_{NR}\hat{r}\]
+\[n_R = (n_R + n_{NR})\hat{r}\]
+
+Since the total number of individuals is \(n = n_R + n_{NR}\), we get:
+
+\[n_R = n\hat{r}\]
+
+\[\hat{r} = \frac{n_R}{n}\]
+
+This proves that the most likely value of \(r\) is the observed
+frequency of recombinant individuals. The fact that the second
+derivative of the log-likelihood function is negative confirms that this
+value is indeed a maximum. In our case, this means the intuitive
+estimate is also the most statistically rigorous one for this model.
+
+\subsection{Multilocus Linkage Analysis with Markov
+Chains}\label{multilocus-linkage-analysis-with-markov-chains}
+
+Analyzing markers in pairs is the building block of genetic mapping, but
+a far more powerful and accurate approach is to analyze all markers on a
+chromosome simultaneously. This multilocus analysis allows us to build a
+complete genetic map. For this, we move from a simple binomial model to
+a more sophisticated one based on a \textbf{Markov chain}, as
+illustrated in the figure.
+
+\begin{center}
+\includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{figures/OHM.png}
+\end{center}
+
+A chromosome is a sequence of linked markers, and the inheritance
+pattern of these markers can be modeled as a chain of events. The key to
+this model is the \textbf{Markovian property}: the genetic state at one
+marker depends only on the state of the immediately preceding marker.
+
+The figure shows a sequence of five markers, M₁ through M₅. The
+transition from one marker to the next is a probabilistic step governed
+by the recombination fraction. The central element is the
+\textbf{transition probability}, defined as \(\Pr(G_{k+1} | G_k)\),
+which is the probability of observing a specific allele at marker
+\(k+1\) given the allele observed at marker \(k\).
+
+This probability is determined by the recombination fraction, \(r_k\),
+between the two adjacent markers. As detailed in the transition matrix:
+
+\begin{itemize}
+\item
+  The probability of \textbf{staying} on the same parental chromosome
+  between markers is \(1-r_k\). For example, if an individual inherited
+  allele \(A\) (from the red chromosome) at marker \(k\), the
+  probability of also inheriting allele \(B\) (also from the red
+  chromosome) at marker \(k+1\) is \(1-r_k\).
+\item
+  The probability of \textbf{switching} to the homologous chromosome due
+  to a crossover event is \(r_k\). If an individual inherited allele
+  \(A\) at marker \(k\), the probability of inheriting allele \(b\)
+  (from the blue chromosome) at marker \(k+1\) is \(r_k\).
+\end{itemize}
+
+By multiplying these transition probabilities sequentially along the
+chromosome, we can calculate the likelihood of observing a single
+individual's full sequence of genotypes. The overall likelihood
+function, \(L(\mathbf{r})\), is the product of these individual
+likelihoods across all \(n\) individuals in the population. This
+function depends on the vector of recombination fractions between
+adjacent markers, \(\mathbf{r} = (r_1, \dots, r_{m-1})\):
+
+\[L(\mathbf{r}) = \prod_{n} \Pr(G_1, \dots, G_m \mid r_1, \dots, r_{m-1})\]
+
+The goal is to find the vector of recombination fractions,
+\(\hat{\mathbf{r}}\), that maximizes this function, yielding the most
+probable genetic map given the observed data. This is expressed as:
+
+\[\hat{\mathbf{r}} = \underset{\mathbf{r}}{\operatorname{arg\,max}} L(\mathbf{r})\]
+
+This process allows us to estimate the distances between all adjacent
+markers simultaneously. This Markov chain approach, which is a specific
+type of Hidden Markov Model (HMM), is the core computational engine of
+modern genetic mapping software, including \texttt{mappoly2}.
+
+\subsection{The Challenge of Polyploidy: A Combinatorial
+Explosion}\label{the-challenge-of-polyploidy-a-combinatorial-explosion}
+
+While the core biological processes of meiosis and recombination are
+conserved, the presence of more than two homologous chromosomes at each
+locus dramatically increases the genetic complexity. This complexity
+begins with the formation of gametes.
+
+The figure bellow provides a simple illustration of this fundamental
+difference. In a diploid organism, a set of two homologous chromosomes
+segregates during meiosis to produce haploid gametes. If the parent is
+heterozygous (\(A_1A_2\)), it can only produce two distinct gamete types
+(\(A_1\) and \(A_2\)). In an autotetraploid, however, a set of four
+homologous chromosomes (\(A_1A_2A_3A_4\)) must be reduced to form
+diploid gametes. Assuming random pairing and segregation (bivalent
+formation), there are \(\binom{4}{2} = 6\) possible combinations of
+chromosomes that can form a gamete. This combinatorial increase in
+gamete diversity is the primary source of polyploid complexity.
+
+\begin{center}
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{figures/homolog_to_gametes.png}
+\end{center}
+
+This increase in gamete types leads to a combinatorial explosion in the
+number of possible genotypes in the offspring, as shown in the figure
+bellow. It compares the outcomes of crosses at different ploidy levels,
+assuming fully heterozygous parents with unique alleles:
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/poly_segreg.png}
+\end{center}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Diploid Cross:} A cross between two heterozygous parents, each
+  producing 2 types of gametes, results in \(2 \times 2 = 4\) possible
+  genotypes in the progeny.
+\item
+  \textbf{Tetraploid Cross:} In the tetraploid case, each parent can
+  produce \(\binom{4}{2} = 6\) distinct gamete types. A cross between
+  them results in \(6 \times 6 = 36\) possible genotypes.
+\item
+  \textbf{Hexaploid Cross:} For hexaploids, which form triploid gametes,
+  each parent can produce \(\binom{6}{3} = 20\) distinct gamete types.
+  This leads to a staggering \(20 \times 20 = 400\) possible genotypes
+  in the offspring.
+\end{itemize}
+
+This immense increase in complexity makes simple Mendelian analysis with
+Punnett squares impractical. It underscores the need for robust
+statistical models that can handle the high-dimensional nature of
+polyploid genetic data. The Hidden Markov Models (HMMs) we introduced
+for diploid analysis must be adapted to account for this combinatorial
+expansion in the number of states and transitions, which is precisely
+the challenge that \texttt{mappoly2} is designed to address.
+
+\subsection{Linkage Analysis in a Fully Informative Polyploid
+Model}\label{linkage-analysis-in-a-fully-informative-polyploid-model}
+
+Before we address the complexities of real-world biallelic data, it is
+instructive to see how the likelihood framework extends to an idealized
+polyploid case where all parental chromosomes are uniquely identifiable.
+The figure below shows a \textbf{fully informative tetraploid
+back-cross}, where Parent 1 contains four unique homologous chromosomes
+and is crossed to a homozygous Parent 2.
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/tetra_info.png}
+\end{center}
+
+In this scenario, the underlying meiotic states are directly observable,
+allowing us to build an Observable Markov Model.
+
+\begin{itemize}
+\item
+  \textbf{The Transition Matrix:} The large matrix in the figure shows
+  the transition probabilities between two adjacent markers, A and B.
+  The rows represent the six possible gamete genotypes that can be
+  formed at marker A (e.g., \texttt{A₁A₂}), and the columns represent
+  the six possible gametes at marker B. Each cell contains the precise
+  probability of transitioning from one gametic state to another,
+  expressed as a function of the recombination fraction, \texttt{r}.
+  These probabilities are derived from the principles of chromosome
+  segregation in a tetraploid, accounting for the chances of zero, one,
+  or two crossover events occurring between the two chromosomes that
+  form the gamete.
+\item
+  \textbf{The Likelihood Function:} While the transition matrix appears
+  complex, the likelihood function for the entire population can often
+  be simplified. For this specific cross, all the possible transitions
+  result in offspring probabilities that can be grouped into a small
+  number of classes (three, in this case). The overall likelihood,
+  \(L(r)\), is the product of these distinct probability terms raised to
+  the power of their observed counts in the population (\texttt{n₁},
+  \texttt{n₂}, \texttt{n₃}).
+\item
+  \textbf{Maximum Likelihood Estimation:} As in the diploid case, we can
+  find the most probable recombination fraction by plotting the
+  likelihood function across a range of \texttt{r} values. The peak of
+  the likelihood curve corresponds to the maximum likelihood estimate
+  (\(\hat{r}\)). For the example data shown, with observed counts of 90,
+  8, and 2 for the three genotype classes, the likelihood is maximized
+  at \(\hat{r} = 0.06\).
+\end{itemize}
+
+This example demonstrates that the principles of multilocus likelihood
+estimation extend logically to polyploids. However, its utility depends
+on the critical assumption that we can uniquely identify every inherited
+chromosome, a condition that is rarely met in practice.
+
+\subsection{Constructing the Multilocus
+Likelihood}\label{constructing-the-multilocus-likelihood}
+
+The overall likelihood of a genetic map is the probability of observing
+the genotypes of every individual in the population, given a specific
+set of recombination fractions between the markers. The HMM provides a
+powerful way to calculate this by breaking the problem down, first by
+individual, and then by marker.
+
+\textbf{1. The Likelihood for a Single Individual}
+
+Let's focus on the right side of the figure, which shows the process for
+three different individuals. For any single individual, the HMM
+calculates the probability of their entire sequence of genotypes by
+``walking'' along the chromosome from the first marker to the last. This
+is done by multiplying a series of conditional probabilities:
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/tetra_OMM.png}
+\end{center}
+
+\begin{itemize}
+\item
+  \textbf{Initial Probability:} The process starts at the first marker
+  (\texttt{M₁}). We begin with the probability of observing that
+  individual's genotype at this first locus. For \textbf{Individual 1},
+  this is \texttt{Pr(A₁,\ A₂)}.
+\item
+  \textbf{Transitioning to the Next Marker:} To move from marker
+  \texttt{M₁} to \texttt{M₂}, we multiply by a \textbf{transition
+  probability}. This is the probability of observing the genotype at
+  \texttt{M₂} given the genotype at \texttt{M₁}, which we write as
+  \texttt{Pr(B₁,\ B₃\ \textbar{}\ A₁,\ A₂)}. This probability is a
+  function of the recombination fraction, \(r_1\), between these two
+  markers, and is calculated using the general formula for polyploid
+  transitions discussed previously.
+\item
+  \textbf{Chaining Probabilities:} This process is repeated across the
+  entire chromosome. For Individual 1, the likelihood calculation is a
+  chain of products: the initial probability is multiplied by the
+  transition probability from \texttt{M₁} to \texttt{M₂}, then by the
+  transition from \texttt{M₂} to \texttt{M₃}, and so on.
+\end{itemize}
+
+The full probability for Individual 1 is therefore:
+\texttt{Pr(Ind₁)\ =\ Pr(A₁,\ A₂)\ ×\ Pr(B₁,\ B₃\ \textbar{}\ A₁,\ A₂)\ ×\ Pr(C₃,\ C₄\ \textbar{}\ B₁,\ B₃)\ ×\ Pr(D₃,\ D₄\ \textbar{}\ C₃,\ C₄)}
+
+The diagrams for Individuals 2 and 3 show how this same process applies
+to different observed genotypes, resulting in a unique likelihood
+calculation for each member of the population based on their specific
+recombination patterns.
+
+\textbf{2. The Overall Likelihood for the Population}
+
+Since each individual in the population is the result of an independent
+meiotic event, the total likelihood for the entire dataset is the
+\textbf{product} of the likelihoods of all \texttt{n} individuals. This
+gives us the overall likelihood function, \(L(\mathbf{r})\), which
+depends on the vector of recombination fractions between all adjacent
+markers, \(\mathbf{r} = (r_1, \dots, r_{m-1})\):
+
+\[L(\mathbf{r}) = \prod_{n} \Pr(G_1, \dots, G_m \mid r_1, \dots, r_{m-1})\]
+
+The ultimate goal of genetic mapping is to find the vector of
+recombination fractions, \(\hat{\mathbf{r}}\), that maximizes this
+likelihood function. This vector makes our observed data the most
+probable and represents our final genetic map. This optimization problem
+is expressed as:
+
+\[\hat{\mathbf{r}} = \underset{\mathbf{r}}{\operatorname{arg\,max}} L(\mathbf{r})\]
+
+\subsection{From Observable to Hidden: The Impact of Real-World
+Genotyping
+Data}\label{from-observable-to-hidden-the-impact-of-real-world-genotyping-data}
+
+Up to this point, our model has assumed a ``completely informative''
+system where every homologous chromosome from a parent could be uniquely
+identified. In such an ideal scenario, the underlying state of our
+Markov model would be directly observable.
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/multi_to_bi.png}
+\end{center}
+
+However, the reality of modern genetics is different. In diploids, a
+standard biallelic SNP provides sufficient information to distinguish
+the three genotypic classes (\texttt{AA}, \texttt{Aa}, \texttt{aa}),
+making it relatively straightforward to infer recombination events. In
+polyploids, this simplicity is lost. As shown in the left panel of the
+figure, a biallelic SNP in a tetraploid can result in five possible
+\textbf{allele dosage classes} (\texttt{AAAA}, \texttt{AAAa},
+\texttt{AAaa}, \texttt{Aaaa}, \texttt{aaaa}). These observable dosage
+classes do not uniquely identify the underlying configuration of
+homologous chromosomes; they provide only partial information about
+which specific homologs were inherited.
+
+\textbf{Information Loss in Gamete Formation}
+
+The consequence of this biallelic system is a significant loss of
+information, detailed in the right panel of the figure. Let's consider
+the gametes formed for Marker A in a tetraploid:
+
+\begin{itemize}
+\item
+  \textbf{Completely Informative System:} The six possible ways to
+  combine the four unique homologs (\texttt{A₁}, \texttt{A₂},
+  \texttt{A₃}, \texttt{A₄}) result in six uniquely identifiable gametic
+  genotypes (\texttt{A₁A₂}, \texttt{A₁A₃}, etc.). Observing
+  \texttt{A₁A₃} tells us precisely that homolog 1 and homolog 3 were
+  passed on.
+\item
+  \textbf{Biallelic System:} The same six underlying combinations now
+  collapse into only three observable genotypes: \texttt{AA},
+  \texttt{Aa}, and \texttt{aa}. For instance, the combination of homolog
+  1 and 3 (\texttt{A₁A₃}) and the combination of homolog 2 and 4
+  (\texttt{A₂A₄}) are now experimentally indistinguishable---both are
+  simply read as \texttt{Aa}. We know one chromosome came from the
+  \texttt{A}-carrying group and one from the \texttt{a}-carrying group,
+  but we cannot know the specific parental chromosomes involved.
+\end{itemize}
+
+\subsection{Pairwsie with biallelic and the linkage
+phase}\label{pairwsie-with-biallelic-and-the-linkage-phase}
+
+\subsection{HMMs and Population-Level
+Patterns}\label{hmms-and-population-level-patterns}
+
+Despite the appeal of more informative multiallelic markers, their
+widespread application is often limited by cost and availability. Most
+polyploid mapping studies therefore rely on biallelic SNP data. The key
+to unlocking the genetic information hidden within this data lies in
+analyzing the \textbf{structure of segregation patterns across an entire
+population}.
+
+This is precisely why we must transition from a simple Observable Markov
+Model to a \textbf{Hidden Markov Model (HMM)}. An HMM is designed to
+work with ambiguous data by modeling two distinct layers:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{A Hidden Layer:} This is the unobserved sequence of parental
+  chromosome combinations (haplotypes) moving from one marker to the
+  next. The transitions between these hidden states (e.g., from
+  \texttt{\{h₁,\ h₂\}} to \texttt{\{h₁,\ h₃\}}) are governed by the
+  recombination fraction, \texttt{r\_k}. This is the true biological
+  process we want to model.
+\item
+  \textbf{An Observable Layer:} This is the sequence of ambiguous allele
+  dosages (\texttt{AAaa}, \texttt{Aaaa}, etc.) that we actually measure
+  in our experiment. These are often called ``emissions.''
+\end{enumerate}
+
+By modeling how these dosage classes co-segregate among all related
+offspring, the HMM connects the two layers using \textbf{emission
+probabilities}---the probability of observing a particular dosage given
+a specific underlying (hidden) haplotype state. It leverages the
+patterns across the entire population to resolve ambiguity and make
+robust inferences about the unobserved recombination events. The HMM is
+the essential statistical tool that allows \texttt{mappoly2} to
+construct genetic maps using the real-world, dosage-based data produced
+by modern genotyping platforms.
+
+The HMM framework provides the necessary structure to handle this
+ambiguity. The figure below visualizes this complete model for several
+individuals in a tetraploid back-cross population, where Parent 1 is
+heterozygous (\texttt{A/a}, \texttt{B/b}, etc.) and Parent 2 is
+homozygous recessive.
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/tetra_HMM.png}
+\end{center}
+
+On the right side of the figure, the genetic map for each individual is
+represented by a trellis. The columns correspond to the markers, and the
+nodes (circles) within each column represent the possible \textbf{hidden
+gametic states}---that is, the specific combination of the four parental
+homologs that could have been inherited. These hidden states are grouped
+by the observable allele dosage they produce (e.g., \texttt{AA},
+\texttt{Aa}, \texttt{aa}).
+
+The red highlighting illustrates the core challenge: an observed dosage
+often corresponds to multiple possible hidden states. For
+\textbf{Individual 2}, the observed genotype \texttt{Bb} at marker
+\texttt{M₂} could have been produced by any of the four hidden states in
+the middle of the column. The true state is unknown, or ``hidden.'' The
+HMM connects these hidden states between markers with \textbf{transition
+probabilities} (lines) and connects the hidden states to the observed
+data with \textbf{emission probabilities} (red highlighting).
+
+\subsection{Solving the HMM: The Baum-Welch
+Algorithm}\label{solving-the-hmm-the-baum-welch-algorithm}
+
+The fundamental goal remains unchanged: we want to find the vector of
+recombination fractions, \(\hat{\mathbf{r}}\), that maximizes the
+overall likelihood function, \(L(\mathbf{r})\).
+
+\[\hat{\mathbf{r}} = \underset{\mathbf{r}}{\operatorname{arg\,max}} L(\mathbf{r})\]
+
+However, because the underlying path through the hidden states is
+unknown for any given individual, we can no longer calculate this
+likelihood directly. The true likelihood is a sum over every possible
+path through the trellis, a calculation that is computationally
+infeasible.
+
+To solve this complex problem, we need a much more sophisticated method.
+\texttt{mappoly2} employs the \textbf{Baum-Welch algorithm}, a version
+of the Expectation-Maximization (EM) algorithm specifically designed for
+HMMs. Instead of trying to solve for \(\mathbf{r}\) directly, the
+Baum-Welch algorithm is an iterative process that reliably converges on
+the maximum likelihood estimate. It works in two repeating steps:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{E-Step (Expectation):} Using a current estimate for the
+  recombination fractions, the algorithm efficiently calculates the
+  probability of every possible hidden state at every marker for each
+  individual. It does not choose one ``best'' path, but rather weighs
+  all possible paths according to the current map distances using a
+  procedure known as the forward-backward algorithm.
+\item
+  \textbf{M-Step (Maximization):} Using the weighted probabilities of
+  the hidden states from the E-step, the algorithm computes an updated,
+  improved estimate of the recombination fractions that better explains
+  the data.
+\end{enumerate}
+
+These two steps are repeated, with each iteration producing a better
+estimate for \(\mathbf{r}\) and bringing the total likelihood function
+closer to its maximum. This powerful iterative approach allows us to
+find the optimal genetic map even with the massive uncertainty inherent
+in polyploid, dosage-based genotyping data.
+
+\texttt{mappoly2} is built on this principle, implementing a flexible
+and scalable framework that uses Hidden Markov Models (HMMs) to estimate
+recombination fractions, infer linkage phases, and construct
+high-resolution genetic maps for autopolyploid populations across
+varying ploidy levels and mating designs. This chapter introduces the
+theoretical models that form the foundation of \texttt{mappoly2},
+beginning with formal definitions of polyploid gametes and
+recombination, followed by emission and transition probabilities derived
+from dosage-based data, and culminating in likelihood-based estimation
+and haplotype reconstruction. In the sections that follow, we extend the
+general transition-probability framework of (Mollinari \& Garcia, 2019)
+to support multiparental populations with heterogeneous ploidy, setting
+the stage for the modeling approaches used throughout the software.
+
+\section{Recombination Model for Multiparental, Multiploidy-Level
+Populations}\label{sec-recomb-multiparental}
+
+Consider a mapping population consisting of offspring derived from
+crosses among a set of \(F\) parents. Each offspring \(i\), where
+\(i = 1, \dots, n\), results from a biparental cross of known parents
+denoted \(f_i\) and \(f'_i\). Let
+
+\[
+A_{f,k} = \{a^{j,k}_f \mid j = 1, \dots, \rho_f\}
+\]
+
+denote the set of alleles at locus \(k\) in parent \(f\), where
+\(\rho_f\) is the ploidy level of parent \(f\). For each parent \(f\),
+define
+
+\[
+N_f = \binom{\rho_f}{\rho_f/2}
+\]
+
+the number of balanced gamete genotypes (each carrying \(\rho_f/2\)
+homologous chromosomes). Let
+
+\[
+g_{f,k} = \{g^{j}_{f,k} \mid j = 1, \dots, N_f\}
+\]
+
+represent the set of all balanced gamete genotypes for parent \(f\) at
+locus \(k\). For instance, a tetraploid parent (\(\rho_f = 4\)) at locus
+\(k\) has \(N_f = \binom{4}{2} = 6\) balanced gametes, such as:
+
+\[
+g_{f,k} = \{(a^{1,k}_f, a^{2,k}_f), (a^{1,k}_f, a^{3,k}_f), (a^{1,k}_f, a^{4,k}_f), (a^{2,k}_f, a^{3,k}_f), (a^{2,k}_f, a^{4,k}_f), (a^{3,k}_f, a^{4,k}_f)\}.
+\]
+
+The probability of a parental gamete transition between genotype states
+\(g^a_{f,k}\) at locus \(k\) and \(g^{a'}_{f,k+1}\) at locus \(k+1\) in
+parent \(f\) is:
+
+\[
+P\left(g^{a'}_{f,k+1} \mid g^{a}_{f,k}\right) = \frac{(1 - r_k)^{\frac{\rho_f}{2} - l_f} \, r_k^{l_f}}{\binom{\rho_f/2}{l_f}}
+\]
+
+where \(r_k\) is the recombination fraction between markers \(k\) and
+\(k+1\), and \(l_f \in {0, 1, \cdots, \rho_f/2}\) is the number of
+recombination events across homolog pairs between positions \(k\) and
+\(k+1\), which can be obtained by comparing the superscripts in
+\(g^a_{f,k}\) and \(g^{a'}_{f,k+1}\) and counting the differences.
+
+For an offspring \(i\), the zygotic genotype state at locus \(k\),
+denoted \(G_k^h\), is defined by the combination of the parental gamete
+states \(g^a_{f_i,k}\) and \(g^b_{f'_i,k}\). The transition probability
+from genotype state \(G_k^h\) at locus \(k\) to state \(G_{k+1}^{h'}\)
+at locus \(k+1\) can be decomposed as the product of the transition
+probabilities of the corresponding parental gametes:
+
+\[
+\begin{aligned}
+P\left(G^{h'}_{k+1} \mid G^h_k\right)_{(f_i, f'_i)}
+&= P\left(g^{a'}_{f_i,k+1} \mid g^{a}_{f_i,k}\right)
+   \, P\left(g^{b'}_{f'_i,k+1} \mid g^{b}_{f'_i,k}\right) \\
+&= \frac{(1 - r_k)^{\frac{\rho_{f_i} + \rho_{f'_i}}{2} - (l_{f_i} + l_{f'_i})} \, r_k^{(l_{f_i} + l_{f'_i})}}
+         {\binom{\rho_{f_i}/2}{l_{f_i}} \binom{\rho_{f'_i}/2}{l_{f'_i}}}.
+\end{aligned}
+\]
+
+where \(h\) and \(h'\) index the zygotic genotype states, each
+determined by a specific pair of parental gamete states inherited from
+parents \(f_i\) and \(f'_i\).
+
+\section{Emission Probabilities and Linking Observed Dosages to Hidden
+States}\label{sec-emission}
+
+To relate observed marker dosages to hidden genotype states, let
+\(d_{f,k} \in {0,1,\cdots,\rho_f}\) be the dosage observed at locus
+\(k\) for parent \(f\). We assume this observed dosage corresponds to a
+subset of \(d_{f,k}\) alleles among the \(\rho_f\) parental alleles. Let
+
+\[
+\varphi_{f,k} = \left\{\varphi^u_{f,k} \mid u=1,\cdots,\binom{\rho_f}{d_{f,k}}\right\}
+\]
+
+be the collection of all possible \(\binom{\rho_f}{d_{f,k}}\) subsets of
+these alleles.
+
+For an offspring \(i\), the emission probability of observing \(O^i_k\)
+(the offspring's dosage at marker \(k\)) given the hidden zygotic state
+\(G_k^h\) is defined as:
+
+\[
+b_h(O^i_k) = P\left(O^i_k|G_k^h,\varphi_{f_i,k}^u,\varphi_{f'_i,k}^{u'}\right)=
+\begin{cases}
+1 - \varepsilon, & \text{if } O^i_k = \left|\left(\varphi^u_{f_i,k} \cup \varphi^{u'}_{f'_i,k}\right)\cap G^h_k\right|, \\
+\dfrac{\varepsilon}{w_{f_i,f'_i} - 1}, & \text{otherwise},
+\end{cases}
+\]
+
+where \(\varepsilon\) is a global genotyping error rate, \(|\cdot|\)
+denotes cardinality, and \(w_{f_i,f'_i} = N_f N_{f'}\) is the total
+number of possible zygotic genotype states for the cross between parents
+\(f_i\) and \(f'_i\).
+
+\section{Likelihood Function for Multiparental, Multiploidy-Level
+Populations}\label{sec-likelihood}
+
+We now formulate the likelihood function used to estimate the
+recombination fractions \(r\) and parental linkage-phase configurations
+in a population of \(n\) offspring, each produced by a parental pair
+\((f_i, f'_i)\). Let \(M_1, M_2,\cdots, M_z\) be an ordered set of
+markers on the linkage group, and let \(r_k\) denote the recombination
+fraction between markers \(k\) and \(k+1\).
+
+For offspring \(i\), the observed dosage vector is
+
+\[
+O^i = (O^i_1, O^i_2, \cdots, O^i_z).
+\]
+
+The probability of observing \(O^i\), given \(r = (r_1,\cdots,r_{z-1})\)
+and parental phases \(\Phi_{f_i}, \Phi_{f'_i}\), is efficiently computed
+via the forward-backward algorithm (Rabiner, 1989).
+
+\subsection{Forward Algorithm}\label{forward-algorithm}
+
+Let \(\alpha_k^i(h)\) be the probability of having observed the partial
+sequence \((O^i_1,\cdots,O^i_k)\) and being in genotype state \(G_k^h\)
+at marker \(k\). Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Initialization at marker \(k = 1\):
+
+  \[
+  \alpha^i_1(h) = \frac{1}{w_{f_i,f'_i}}\,b_h(O^i_1), \quad h = 1,\cdots,w_{f_i,f'_i}.
+  \]
+\item
+  Recursion for \(k = 1,\dots,z-1\):
+
+  \[
+  \alpha^i_{k+1}(h') = \left[\sum_{h=1}^{w_{f_i,f'_i}} \alpha^i_k(h)\,P(G^{h'}_{k+1}\mid G^h_k,r_k,\Phi_{f_i},\Phi_{f'_i})\right] b_{h'}(O^i_{k+1}),
+  \]
+
+  for \(h'=1,\cdots,w_{f_i,f'_i}\).
+\item
+  Termination at marker \(k = z\):
+
+  \[
+  P(O^i\mid r,\Phi_{f_i},\Phi_{f'_i}) = \sum_{h=1}^{w_{f_i,f'_i}} \alpha^i_z(h).
+  \]
+\end{enumerate}
+
+\subsection{Backward Algorithm}\label{backward-algorithm}
+
+Let \(\beta_k^i(h)\) be the probability of observing the remaining
+sequence \((O^i_{k+1},\cdots,O^i_z)\) given that the individual is in
+genotype state \(G^h_k\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Initialization at marker \(k = z\):
+
+  \[
+  \beta_z^i(h) = 1, \quad h = 1,\cdots,w_{f_i,f'_i}.
+  \]
+\item
+  Recursion for \(k = z-1,\cdots,1\):
+
+  \[
+  \beta_k^i(h) = \sum_{h'=1}^{w_{f_i,f'_i}} P(G^{h'}_{k+1}\mid G^h_k,r_k,\Phi_{f_i},\Phi_{f'_i}) b_{h'}(O^i_{k+1}) \beta_{k+1}^i(h').
+  \]
+\end{enumerate}
+
+\subsection{Joint Likelihood}\label{joint-likelihood}
+
+Assuming conditional independence of offspring data given \(r\) and the
+parental phases \({\Phi_f}\), the joint likelihood is:
+
+\[
+L(r,\{\Phi_f\}) = \prod_{i=1}^{n} P\bigl(O^i\mid r,\Phi_{f_i},\Phi_{f'_i}\bigr).
+\]
+
+\section{EM Algorithm for Parameter Estimation}\label{sec-em}
+
+We employ the Expectation-Maximization (EM) algorithm to estimate the
+recombination fractions and parental linkage-phase configurations. This
+algorithm iterates between an E-step, which computes expected counts of
+hidden genotype states given the current parameter estimates, and an
+M-step, which updates these parameters.
+
+\textbf{Expectation (E-step)}
+
+In the E-step, we compute the expected values of the sufficient
+statistics needed for parameter estimation, given the current estimates
+of the parameters and the observed data. Specifically, we calculate the
+posterior probabilities of the hidden states and transitions between
+states.
+
+Let us define the \emph{posterior state probabilities} for each
+individual \(i\) and state \(h\) at locus \(k\) as:
+
+\[
+\gamma^i_k(h) = \frac{\alpha^i_k(h)\,\beta^i_k(h)}{P\bigl(O^i\mid r,\Phi_{f_i},\Phi_{f'_i}\bigr)}
+\]
+
+and the \emph{posterior joint state probability} of being in state \(h\)
+at locus \(k\) and then state \(h'\) at locus \(k+1\), given the full
+observation sequence for individual \(i\) as:
+
+\[
+\xi^i_k(h,h') = \frac{\alpha^i_k(h)\,P\bigl(G_{k+1}^{h'}\mid G_k^h,r_k,\Phi_{f_i},\Phi_{f'_i}\bigr)\,b_{h'}(O^i_{k+1})\,\beta^i_{k+1}(h')}{P\bigl(O^i\mid r,\Phi_{f_i},\Phi_{f'_i}\bigr)}
+\]
+
+\textbf{Maximization (M-step)}
+
+In this step, we use these posterior probabilities to update the
+parameter estimates, specifically the recombination fractions \(r_k\).
+Each recombination fraction \(r_k\) between markers \(k\) and \(k+1\) is
+updated by maximizing the expected complete-data log-likelihood computed
+from the posterior joint state probabilities obtained during the E-step.
+Define the proportion of recombinations between genotype states
+\(G^h_k\) and \(G^{h'}_{k+1}\) as:
+
+\[
+\delta^i(h,h')=\frac{l_{f_i}+l_{f'_i}}{\rho_{f_i}+\rho_{f'_i}}
+\]
+
+where \(l_{f_i}\) and \(l_{f'_i}\) represent the number of recombinant
+bivalents between loci \(k\) and \(k+1\) for parents \(f_i\) and
+\(f'_i\). Intuitively, the quantity \(\delta^i(h,h')\) captures the
+proportion of recombination events between the parental gametes
+underlying a transition from genotype state \(G_k^h\) to
+\(G_{k+1}^{h'}\).
+
+Then, the updated recombination fraction \((r_k^{\text{new}})\) is
+obtained by computing the expected number of recombination events
+divided by the expected total number of transitions between genotype
+states across all offspring:
+
+\[
+r_k^{\text{new}} = \frac{\sum_{i=1}^{n}\sum_{h=1}^{w_{f_i,f'_i}}\sum_{h'=1}^{w_{f_i,f'_i}}\xi^i_k(h,h')\,\delta^i(h,h')}{\sum_{i=1}^{n}\sum_{h=1}^{w_{f_i,f'_i}}\gamma^i_k(h)}
+\]
+
+In this expression, \(\xi_k^{(i)}(h,h')\) is the posterior probability
+that individual \(i\) transitions from genotype state \(G_k^h\) to
+\(G_{k+1}^{h'}\), and \(\gamma_k^{(i)}(h)\) is the posterior probability
+that individual \(i\) is in genotype state \(G_k^h\). The numerator thus
+represents the expected number of recombinant transitions, while the
+denominator is the expected total number of genotype-state transitions.
+The updated recombination fraction \(r_k\) is calculated as the expected
+proportion of recombinant transitions between markers \(k\) and \(k+1\),
+averaged over all individuals and weighted by the posterior
+probabilities. These updates are iterated until the estimates of
+\(\{r_k\}\) converge.
+
+\bookmarksetup{startatroot}
+
+\chapter{\texorpdfstring{Getting Started with \texttt{mappoly2} and the
+Companion Data
+Package}{Getting Started with mappoly2 and the Companion Data Package}}\label{sec-installation}
+
+\subsection{Installation and Setup}\label{installation-and-setup}
+
+\texttt{mappoly2} is designed to run within the R statistical
+environment and depends on several R packages for its core
+functionality. It is compatible with major operating systems (macOS,
+Linux, Windows), but some operations---particularly parallel computing
+and LaTeX-based output---may require additional tools.
+
+\subsubsection{Minimum Requirements}\label{minimum-requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  R version ≥ 4.0
+\item
+  Operating system: macOS, Linux, or Windows
+\item
+  Internet connection for installing dependencies
+\end{itemize}
+
+\subsubsection{Installing from GitHub (Development
+Version)}\label{installing-from-github-development-version}
+
+The development version of \texttt{mappoly2} can be installed directly
+from GitHub using the \texttt{devtools} package:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"devtools"}\NormalTok{)}
+\NormalTok{devtools}\SpecialCharTok{::}\FunctionTok{install\_github}\NormalTok{(}\StringTok{"mmollinari/mappoly2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Installing Dependencies}\label{installing-dependencies}
+
+Once installed, you can load \texttt{mappoly2} and install its required
+packages:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(mappoly2)}
+\NormalTok{mappoly2}\SpecialCharTok{::}\FunctionTok{install\_mappoly\_dependencies}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+This will automatically install core dependencies such as:
+
+\begin{itemize}
+\tightlist
+\item
+  dplyr, tibble, ggplot2, purrr
+\item
+  Rcpp, parallel, RcppParallel
+\end{itemize}
+
+\paragraph{Package Compilation Issues}\label{package-compilation-issues}
+
+If you receive compilation errors (especially related to \texttt{Rcpp}
+or \texttt{parallel}), ensure that:
+
+\begin{itemize}
+\tightlist
+\item
+  Rtools is installed on Windows
+\item
+  Xcode Command Line Tools are installed on macOS
+\item
+  Build tools (make, gcc) are available on Linux
+\end{itemize}
+
+\subsubsection{Summary}\label{summary}
+
+Once \texttt{mappoly2} and its dependencies are installed, you are ready
+to begin loading data and constructing linkage maps. The next section
+introduces the \texttt{mappoly2data} companion package, which provides
+example datasets for learning and reproducibility.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Companion Package:
+\texttt{mappoly2data}}{Companion Package: mappoly2data}}\label{companion-package-mappoly2data}
+
+To facilitate reproducibility and hands-on learning, we provide a
+curated collection of example datasets in the R package
+\texttt{mappoly2data}. These datasets are specifically formatted for use
+with \texttt{mappoly2} and represent a diverse range of species (e.g.,
+alfalfa, potato, rose, sweetpotato, apple), ploidy levels (2x, 4x, 6x),
+and population types (biparental F1, backcross, multipopulation, and
+simulated).
+
+\subsubsection{\texorpdfstring{Installing
+\texttt{mappoly2data}}{Installing mappoly2data}}\label{installing-mappoly2data}
+
+To install the latest development version of the dataset package, run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{devtools}\SpecialCharTok{::}\FunctionTok{install\_github}\NormalTok{(}\StringTok{"mmollina/mappoly2data"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The repository is available at:
+\url{https://github.com/mmollina/mappoly2data}
+
+Once the package is installed, example files can be accessed using
+\texttt{system.file()}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(mappoly2data)}
+\NormalTok{file.in }\OtherTok{\textless{}{-}} \FunctionTok{system.file}\NormalTok{(}\StringTok{"extdata/potato/potato.csv"}\NormalTok{, }\AttributeTok{package =} \StringTok{"mappoly2data"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Some datasets are derived from actual breeding populations, while others
+are simulated to stress-test the software under controlled conditions.
+All datasets are stored in either \texttt{.csv} or \texttt{.vcf} format
+and come pre-processed to be immediately usable within the
+\texttt{mappoly2} workflow.
+
+These datasets will be referenced throughout the book to demonstrate
+\texttt{mappoly2}'s core workflows such as genotype filtering,
+recombination fraction estimation, map construction, and haplotype
+phasing.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Overview of Example
+Datasets}\label{overview-of-example-datasets}
+
+The table below summarizes the main datasets available in
+\texttt{mappoly2data}, organized by species, ploidy, number of
+individuals, and other characteristics. Each dataset contains dosage
+information for parents and offspring, marker metadata (chromosome,
+position, reference/alternate alleles), and pedigree structure (when
+applicable).
+
+\subsubsection{Dataset Descriptions}\label{dataset-descriptions}
+
+\begin{itemize}
+\tightlist
+\item
+  Rose (2x): Diploid F1 population (J14-3 × PH), 138 individuals, 9801
+  SNPs, 6 chromosomes
+\item
+  Alfalfa F1 (4x): I195 × J432, 184 individuals, 2795 SNPs, 8
+  chromosomes
+\item
+  Alfalfa BC (4x): I195 × F1.85.209, 93 individuals, 1923 SNPs, 8
+  chromosomes
+\item
+  Alfalfa Multi-pop (4x): Combined pedigree of I195, J432, F1.85.209;
+  277 individuals, 2949 SNPs, 8 chromosomes
+\item
+  Potato (4x): Atlantic × B1829-5, 156 individuals, 6511 SNPs, 12
+  chromosomes
+\item
+  Simulated (mixed): Six founders (ploidies: 4, 2, 4, 2, 4, 4), 1200
+  individuals, 5500 SNPs, 3 chromosomes
+\item
+  Sweetpotato (6x): Beauregard × Tanzania, 315 individuals, 57202 SNPs
+  from 15 chromosomes (5 shown)
+\end{itemize}
+
+\subsubsection{Summary Table}\label{summary-table}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0932}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1102}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1356}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1356}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1271}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1102}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1525}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1356}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+rose (2x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+alfalfa\_f1 (4x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+alfalfa\_bc (4x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+alfalfa (multi)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+potato (4x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+simulated (mixed)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+sweetpotato (6x)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Individuals & 138 & 184 & 93 & 277 & 156 & 1200 & 315 \\
+Markers & 9801 & 2795 & 1923 & 2949 & 6511 & 5500 & 57202 \\
+Chromosomes & 7 & 8 & 8 & 8 & 12 & 3 & 5 \\
+Population & Biparental F1 & Biparental F1 & Backcross & Multipopulation
+& Biparental F1 & Simulated Multipop & Biparental F1 \\
+Ploidies & 2x × 2x & 4x × 4x & 4x × 4x & 4x mixed & 4x × 4x & mixed
+(2--4) & 6x × 6x \\
+Reference & (Taniguti et al., 2024) & (Zhao et al., 2023) & (Zhao et
+al., 2023) & (Zhao et al., 2023) & (Pereira et al., 2021) & & (Mollinari
+et al., 2020) \\
+\end{longtable}
+
+In the next chapter, we will describe how to load and explore these
+datasets in R, including how to convert raw genotype tables into
+\texttt{mappoly2}-ready objects and how to inspect their structure
+before performing analyses.
+
+\bookmarksetup{startatroot}
+
+\chapter{Data Input and
+Pre-processing}\label{data-input-and-pre-processing}
+
+This chapter describes the file formats accepted by \texttt{mappoly2},
+explains how to transform raw genotyping data into analysis‑ready
+objects, and introduces the companion dataset package
+\texttt{mappoly2data}. You will learn how to prepare, import, and
+explore your data using both console summaries and informative
+diagnostic plots.
+
+By the end of this chapter, you will be able to:
+
+\begin{itemize}
+\tightlist
+\item
+  Identify the structure and formatting requirements for genotype and
+  pedigree input files\\
+\item
+  Load and validate biparental and multiparental genotype data from CSV
+  and VCF formats\\
+\item
+  Assess and interpret data summaries and visualizations to evaluate
+  marker quality, missing data, dosage distributions, and genome
+  organization
+\end{itemize}
+
+\section{Types of populations
+accepted}\label{types-of-populations-accepted}
+
+\texttt{mappoly2} supports both \textbf{biparental} and
+\textbf{multiparental} populations. Biparental populations consist of
+individuals derived from a single cross between two known parents.
+Although the term \emph{multiparental} can describe a range of complex
+pedigree structures, in the context of \texttt{mappoly2}, it
+specifically refers to collections of \textbf{full-sib families} that
+share one or more common parents.
+
+In typical use, the software is designed for either biparental
+populations or these interconnected full-sib families. However, under
+certain assumptions, it is possible to analyze multiple full-sib
+families that do not share any parents. In this case, each meiosis is
+treated as an independent realization of recombination, effectively
+sampling from a broader genetic pool representative of the species or a
+founder population. Whether this assumption holds depends on the
+biological context and the objectives of the analysis.
+
+A central feature of \texttt{mappoly2} is its ability to \textbf{infer
+parental phases} directly from offspring genotypes. Rather than
+requiring phased parental haplotypes as input, the software estimates
+them based on the segregation patterns observed across the progeny. This
+inference relies on having a \textbf{sufficient number of individuals}
+in each full-sib family to capture informative recombination events.
+
+The number of individuals required depends on both the \textbf{ploidy
+level} and the \textbf{quality of the genotype data}:
+
+\begin{itemize}
+\tightlist
+\item
+  In diploid populations, accurate phasing can often be achieved with as
+  few as 10 individuals per family.
+\item
+  In tetraploid populations, more offspring are typically needed to
+  resolve the increased complexity.
+\item
+  For hexaploids and higher ploidy levels, the phasing challenge becomes
+  even greater, requiring larger sample sizes and cleaner data.
+\end{itemize}
+
+It is also important to account for genotyping quality. In a
+hypothetical scenario with no genotyping errors, recombination and phase
+estimation would be highly accurate. However, in real datasets,
+uncertainty increases with ploidy due to more complex dosage states and
+a higher likelihood of miscalls. Therefore, \textbf{high-quality,
+well-calibrated genotype calls} are especially critical when working
+with polyploids, and essential when analyzing species at higher ploidy
+levels. Now, let us see how to load biparental data using both CSV and
+VCF formats, as well as multiparental data using a combination of CSV
+genotype files and pedigree information.
+
+\section{Genotype Data for Biparental
+Populations}\label{genotype-data-for-biparental-populations}
+
+When working with biparental populations in \texttt{mappoly2}, two file
+formats are supported: \textbf{CSV} and \textbf{VCF}. Because these
+populations result from a single cross between two known parents, there
+is no need to provide a pedigree file. Instead, the genotype information
+alone is sufficient to reconstruct inheritance patterns and estimate
+recombination. The package provides two dedicated functions for
+importing this data: \texttt{read\_biparental\_geno\_csv()} for
+CSV-formatted dosage matrices and \texttt{read\_biparental\_geno\_vcf()}
+for VCF files generated by variant calling pipelines.
+
+\subsection{CSV File Structure for Biparental
+Populations}\label{csv-file-structure-for-biparental-populations}
+
+The function \texttt{read\_biparental\_geno\_csv()} expects your file to
+be organized in a specific way. Each row represents a genetic marker,
+and the columns should appear in this order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Marker name}
+\item
+  \textbf{Dosage in Parent 1}
+\item
+  \textbf{Dosage in Parent 2}
+\item
+  \textbf{Chromosome} (can be \texttt{NA} if unknown, but the column
+  must be present)
+\item
+  \textbf{Genomic position} (also optional in terms of content, but must
+  be present)
+\item
+  \textbf{Alternate allele}
+\item
+  \textbf{Reference allele}
+\item
+  onward: \textbf{Dosages for each offspring individual}
+\end{enumerate}
+
+After the first seven columns describing the markers and parents, each
+remaining column corresponds to one of the offspring. Here is an example
+of the data we are going to read in the next section:
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/potato_csv.png}
+\end{center}
+
+Missing values should be represented as \texttt{NA}. While the function
+attempts to identify the appropriate columns by name, it is strongly
+recommended to follow the column format shown above to avoid parsing
+issues. If chromosome or position information is not available, those
+columns must still be included and filled with \texttt{NA}. In such
+cases, the markers will be considered unordered, and their order must be
+inferred during map construction.
+
+When chromosome and position data are provided, \texttt{mappoly2} will
+use them by default to organize the markers---first by chromosome, then
+by genomic position. However, even when reference genome coordinates are
+available, it is good practice to perform \textbf{de novo marker
+ordering} during map construction. This enables a direct comparison
+between the genetically inferred marker order and the physical order
+from the genome, helping to identify potential discrepancies such as
+inversions, misassemblies, or structural rearrangements. This is
+especially important when working with related genomes or recently
+assembled references. We will explore these considerations in more
+detail in upcoming sections.
+
+To demonstrate how \texttt{read\_biparental\_geno\_csv()} works, we'll
+use a dataset included in the companion package \texttt{mappoly2data}.
+Although this dataset is already available as a preloaded R object
+(\texttt{mappoly2data::potato}), our goal here is to show how you would
+import your \textbf{own} CSV file. For that reason, we will simulate the
+full process by locating and reading the original CSV file that the
+\texttt{potato} object was built from.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{potato.file }\OtherTok{\textless{}{-}} \FunctionTok{system.file}\NormalTok{(}\StringTok{"extdata/potato/potato.csv"}\NormalTok{, }\AttributeTok{package =} \StringTok{"mappoly2data"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+This line uses \texttt{system.file()} to find a file that's bundled
+inside an installed R package. We're asking it to locate
+\texttt{"potato.csv"} inside the \texttt{"extdata/potato"} folder that
+comes with the \texttt{mappoly2data} package. The result is the full
+file path to the example dataset.
+
+Now we can read the data:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{potato }\OtherTok{\textless{}{-}} \FunctionTok{read\_biparental\_geno\_csv}\NormalTok{(}
+  \AttributeTok{file.in    =}\NormalTok{ potato.file,}
+  \AttributeTok{ploidy.p1  =} \DecValTok{4}\NormalTok{,}
+  \AttributeTok{ploidy.p2  =} \DecValTok{4}\NormalTok{,}
+  \AttributeTok{name.p1    =} \StringTok{"Atlantic"}\NormalTok{,}
+  \AttributeTok{name.p2    =} \StringTok{"B1829{-}5"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+This function call tells \texttt{mappoly2} where to find the input CSV
+file, the ploidy level of each parent (in this case, both are tetraploid
+with ploidy = 4), and the names of the two parents, which are used in
+summaries and plots. If you don't explicitly provide the parent names
+using the \texttt{name.p1} and \texttt{name.p2} arguments, the function
+will try to infer them from the column names in positions 6 and 7.
+
+By default, \texttt{read\_biparental\_geno\_csv()} applies two filters
+to help clean the dataset: it removes markers with unexpected dosage
+combinations (\texttt{filter.non.conforming\ =\ TRUE}) and also filters
+out redundant markers (\texttt{filter.redundant\ =\ TRUE}), which are
+common in dense genotyping datasets. Additionally, if
+\texttt{reorder\ =\ TRUE}, the function will sort the markers by
+chromosome and genomic position to improve readability, especially in
+plots.
+
+When \texttt{verbose\ =\ TRUE} (which is the default), the function
+prints useful summary messages to the console as it processes the
+data---giving you immediate feedback about the dataset's structure and
+any filtering steps that were applied:
+
+\begin{verbatim}
+Reading data:
+    Ploidy level of Atlantic : 4 
+    Ploidy level of B1829-5 : 4 
+    Number of individuals: 156 
+    Number of markers: 6511 
+    Number of informative markers: 6511 (100%)
+    Chromosome information is available.
+    Position information is available.
+Filtering non-conforming markers...
+Filtering redundant markers...
+Data processing complete.
+\end{verbatim}
+
+This console output confirms successful data import, provides quick
+insight into the dataset's size and structure, and summarizes filtering
+actions applied during initial processing. The result is a
+\texttt{mappoly2.data} object that holds all the information needed for
+further analysis. After reading the dataset, it's important to explore
+both textual and visual summaries to assess its structure and quality.
+You can print a summary of the imported object using:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{potato}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+     Ploidy level of Atlantic:  4
+     Ploidy level of B1829-5:   4
+     No. individuals:           156
+     No. unique markers:        6511
+     Percentage of redundant:   0 %
+     Percentage of missing:     4.4 %
+     Chromosome info:           available
+     Genome position:           available
+     Recombination farction:    unavailable
+\end{verbatim}
+
+To get a more detailed look at the dataset, you can use the command
+\texttt{print(potato,\ detailed\ =\ TRUE)}. This will display key
+information such as the ploidy levels of each parent, the number of
+individuals and unique markers, and the proportion of missing and
+redundant data. It also reports whether chromosome and position
+information is available, how markers are distributed across
+chromosomes, and the frequencies of observed parental dosage
+combinations. Altogether, this summary helps confirm that the data was
+read correctly and gives you an initial sense of its structure,
+completeness, and overall quality.
+
+To get a visual overview of the dataset, simply run
+\texttt{plot(potato)}. This function generates a multi-panel diagnostic
+plot that provides a concise summary of the dataset's structure and
+quality. At the center is a color-coded tile plot showing dosage values
+for each individual across all markers. The top panel displays a bar
+plot of −log₁₀(p) values from chi-square tests evaluating Mendelian
+segregation for each marker---where values close to zero indicate
+perfect segregation, as expected. On the left, a bar plot summarizes the
+frequency of parental dosage combinations. The right panel presents
+basic dataset statistics along with filtering categories, which will be
+populated once marker and individual screening procedures are applied.
+This visualization helps you quickly detect missing data, segregation
+deviations, and variation in marker informativeness---guiding the next
+steps in filtering and map construction.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(potato)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{04-data-input_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+
+\subsection{Reading Genotype Data from VCF
+Files}\label{reading-genotype-data-from-vcf-files}
+
+If your genotyping data is in VCF (Variant Call Format) version 4.0 or
+higher, \texttt{mappoly2} provides a convenient way to import it using
+the function \texttt{read\_biparental\_geno\_vcf()}. This function is
+specifically designed for biparental populations and works well with
+VCFs produced by polyploid-aware variant callers, which provide dosage
+and depth information.
+
+Let's walk through a real example using hexaploid sweetpotato data. The
+file comes bundled with the \texttt{mappoly2data} package:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{file.in }\OtherTok{\textless{}{-}} \FunctionTok{system.file}\NormalTok{(}\StringTok{"extdata/sweetpotato/sweetpotato\_chr1.vcf.gz"}\NormalTok{, }\AttributeTok{package =} \StringTok{"mappoly2data"}\NormalTok{)}
+
+\NormalTok{sweetpotato }\OtherTok{\textless{}{-}} \FunctionTok{read\_biparental\_geno\_vcf}\NormalTok{(}
+  \AttributeTok{file.in         =}\NormalTok{ file.in,}
+  \AttributeTok{ploidy.p1       =} \DecValTok{6}\NormalTok{,}
+  \AttributeTok{name.p1         =} \StringTok{"Beauregard"}\NormalTok{,}
+  \AttributeTok{name.p2         =} \StringTok{"Tanzania"}\NormalTok{,}
+  \AttributeTok{min.av.depth    =} \DecValTok{20}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Reading data...
+\end{verbatim}
+
+\begin{verbatim}
+Scanning file to determine attributes.
+File attributes:
+  meta lines: 8
+  header_line: 9
+  variant count: 7301
+  column count: 326
+
+Meta line 8 read in.
+All meta lines processed.
+gt matrix initialized.
+Character matrix gt created.
+  Character matrix gt rows: 7301
+  Character matrix gt cols: 326
+  skip: 0
+  nrows: 7301
+  row_num: 0
+
+Processed variant 1000
+Processed variant 2000
+Processed variant 3000
+Processed variant 4000
+Processed variant 5000
+Processed variant 6000
+Processed variant 7000
+Processed variant: 7301
+All variants processed
+Processing genotypes...
+Done processing genotypes.
+Reading data:
+    Ploidy level of Beauregard : 6 
+    Ploidy level of Tanzania : 6 
+    Number of individuals: 315 
+    Number of markers: 5514 
+    Number of informative markers: 5514 ( 100 %)
+    Chromosome information is available.
+    Position information is available.
+Filtering non-conforming markers...
+Filtering redundant markers...
+Data processing complete.
+\end{verbatim}
+
+Here, we're specifying the file location and that both parents are
+hexaploid (ploidy = 6). We're also naming the parents---these names will
+be used in summary outputs and plots. The \texttt{min.av.depth} argument
+helps us filter out markers that have low average sequencing depth,
+which tend to be less reliable. The
+\texttt{read\_biparental\_geno\_vcf()} function comes with a number of
+arguments that let you tailor the import process to your data:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{file.in}: the path to your VCF file (compressed
+  \texttt{.vcf.gz} format is recommended)
+\item
+  \texttt{ploidy.p1}, \texttt{ploidy.p2}: the ploidy levels for each
+  parent (if both are the same, you can just set \texttt{ploidy.p1})
+\item
+  \texttt{name.p1}, \texttt{name.p2}: names of the two parents
+\item
+  \texttt{name.offspring}: optional vector of names for the offspring
+\item
+  \texttt{filter.non.conforming}: removes markers with genotypes that
+  don't conform to expected segregation patterns
+\item
+  \texttt{filter.redundant}: removes duplicate markers, which are common
+  in dense datasets
+\item
+  \texttt{verbose}: if \texttt{TRUE}, prints helpful messages during the
+  import
+\item
+  \texttt{min.gt.depth}: sets a minimum read depth for accepting a
+  genotype call
+\item
+  \texttt{min.av.depth}: filters out markers with low average depth
+  across individuals
+\item
+  \texttt{max.missing}: sets the maximum allowed proportion of missing
+  data per marker
+\end{itemize}
+
+Just like with CSV files, the result is a \texttt{mappoly2.data} object
+that's ready for filtering, visualization, and map construction. This
+approach is especially useful when working with high-throughput sequence
+data and higher-ploidy crops like sweetpotato.
+
+\section{Subsetting and Merging Biparental
+Datasets}\label{subsetting-and-merging-biparental-datasets}
+
+In practice, there are many reasons why you might want to work with just
+a portion of your data. Whether you're testing a method, exploring a
+small region of the genome, or combining multiple experiments,
+\texttt{mappoly2} provides tools to extract subsets and merge them back
+together with minimal friction.
+
+Let's start with subsetting. Using the \texttt{subset()} function, we
+can randomly sample a defined number of markers and individuals. In the
+example below, we take the original \texttt{potato} dataset and extract
+700 markers and 10 individuals:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x1 }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(potato, }\AttributeTok{type =} \StringTok{"marker"}\NormalTok{, }\AttributeTok{n =} \DecValTok{700}\NormalTok{)}
+\NormalTok{x1 }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(x1, }\AttributeTok{type =} \StringTok{"individual"}\NormalTok{, }\AttributeTok{n =} \DecValTok{10}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x1)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{04-data-input_files/figure-pdf/unnamed-chunk-7-1.pdf}}
+
+The \texttt{subset()} function supports both random sampling and
+user-defined selection. You can choose to sample by proportion (perc) or
+by absolute number (n), or provide explicit names using
+\texttt{select.mrk} for markers and \texttt{select.ind} for individuals.
+These options are helpful when you want full control over which parts of
+the data are used --- for example, if you want to include specific
+individuals or markers of known interest. To ensure consistent results
+when sampling randomly, you can set the \texttt{seed} argument. This
+makes the function return the same subset every time you run the code
+--- very useful for reproducible analyses or when preparing examples for
+teaching or documentation. We then repeat this process to create two
+additional subsets with different sampling parameters:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x2 }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(potato, }\AttributeTok{type =} \StringTok{"marker"}\NormalTok{, }\AttributeTok{n =} \DecValTok{500}\NormalTok{)}
+\NormalTok{x2 }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(x2, }\AttributeTok{type =} \StringTok{"individual"}\NormalTok{, }\AttributeTok{n =} \DecValTok{100}\NormalTok{)}
+\NormalTok{x3 }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(potato, }\AttributeTok{type =} \StringTok{"marker"}\NormalTok{, }\AttributeTok{n =} \DecValTok{400}\NormalTok{)}
+\NormalTok{x3 }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(x3, }\AttributeTok{type =} \StringTok{"individual"}\NormalTok{, }\AttributeTok{n =} \DecValTok{100}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Each of these smaller datasets may include overlapping or unique
+individuals and markers. Now let's merge them into a single dataset:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{merge\_datasets}\NormalTok{(x1, x2, x3, }\AttributeTok{filter.redundant =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{04-data-input_files/figure-pdf/unnamed-chunk-9-1.pdf}}
+
+The function \texttt{merge\_datasets()} handles all the heavy lifting
+for you. It begins by checking whether the input objects are valid
+\texttt{mappoly2.data} objects. If only one is passed, it returns it
+with a gentle warning. For multiple datasets, it merges them pairwise
+using an internal function. During this process, \texttt{mappoly2} takes
+care of aligning the markers and individuals, ensuring consistency
+across datasets. If it finds any markers with the same name but
+conflicting parental dosages, those are automatically discarded and
+reported to the user. It then constructs a new dosage matrix that
+includes all individuals and all valid markers, filling in \texttt{NA}
+where data is missing. The resulting data is ordered by chromosome and
+genomic position to keep everything structured. Depending on the
+parameters, the merged data may also be filtered. If
+\texttt{filter.redundant\ =\ TRUE}, duplicated markers are removed,
+helping to reduce redundancy and noise in downstream analyses.
+
+Finally, the function updates internal quality metrics --- including
+missing data rates and chi-square p-values for Mendelian segregation ---
+and attaches a small metadata table summarizing what changed during the
+merge. This includes the number of markers and individuals before and
+after merging, and whether filtering was applied. In short,
+\texttt{merge\_datasets()} gives you a clean, combined dataset with
+consistent formatting, up-to-date quality metrics, and a clear record of
+how it was built.
+
+\bookmarksetup{startatroot}
+
+\chapter{Basic Workflow}\label{basic-workflow}
+
+This chapter walks through a minimal end‑to‑end analysis.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Create a sequence object}
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{seq\_obj }\OtherTok{\textless{}{-}} \FunctionTok{make\_sequence}\NormalTok{(geno, }\AttributeTok{ch =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{Build linkage groups}
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lg }\OtherTok{\textless{}{-}} \FunctionTok{group\_markers}\NormalTok{(seq\_obj)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Order markers and estimate recombination}
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ordered }\OtherTok{\textless{}{-}} \FunctionTok{order\_markers}\NormalTok{(lg, }\AttributeTok{method =} \StringTok{"hmm"}\NormalTok{)}
+\NormalTok{map\_obj }\OtherTok{\textless{}{-}} \FunctionTok{estimate\_map}\NormalTok{(ordered)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Visualize results}
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot\_map}\NormalTok{(map\_obj)}
+\end{Highlighting}
+\end{Shaded}
+
+Each step will be expanded with options, tips, and troubleshooting
+notes.
+
+\bookmarksetup{startatroot}
+
+\chapter{Advanced Analysis}\label{advanced-analysis}
+
+Topics covered here include:
+
+\begin{itemize}
+\tightlist
+\item
+  Integrating multiple full‑sib families\\
+\item
+  Handling mixed‑ploidy populations\\
+\item
+  Modeling genotype errors\\
+\item
+  Extracting genotype probabilities for QTL mapping\\
+\item
+  Custom phasing strategies
+\end{itemize}
+
+Placeholder sections are provided below---expand as you develop your
+pipelines.
+
+\section{Multi‑Family Integration}\label{multifamily-integration}
+
+\emph{Coming soon.}
+
+\section{Mixed‑Ploidy Support}\label{mixedploidy-support}
+
+\emph{Coming soon.}
+
+\bookmarksetup{startatroot}
+
+\chapter{Visualization and
+Interpretation}\label{visualization-and-interpretation}
+
+\emph{mappoly2} offers built‑in plotting functions plus compatibility
+with \textbf{ggplot2}.
+
+\section{Recombination Heatmaps}\label{recombination-heatmaps}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot\_rf\_heatmap}\NormalTok{(map\_obj)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Haplotype Configuration
+Plots}\label{haplotype-configuration-plots}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot\_haplotype\_phases}\NormalTok{(map\_obj, }\AttributeTok{individual =} \StringTok{"Progeny\_1"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Customize plots with the \texttt{theme\_mappoly()} helper for consistent
+styling.
+
+\bookmarksetup{startatroot}
+
+\chapter{Case Studies}\label{case-studies}
+
+Three example datasets illustrate typical workflows:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tetraploid F1 Population (Potato)}\\
+\item
+  \textbf{Hexaploid Multi‑Family (Sweetpotato)}\\
+\item
+  \textbf{Octoploid Synthetic Population}
+\end{enumerate}
+
+Each case provides raw data, R code, and discussion of results.
+
+\emph{Coming soon.}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{part}{Appendices}
+\appendix
+
+\chapter{Performance and
+Optimization}\label{performance-and-optimization}
+
+Large polyploid datasets can be computationally demanding.
+
+\section{Parallel Processing}\label{parallel-processing}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{future}\SpecialCharTok{::}\FunctionTok{plan}\NormalTok{(multisession, }\AttributeTok{workers =} \DecValTok{8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Memory Management Tips}\label{memory-management-tips}
+
+\begin{itemize}
+\tightlist
+\item
+  Use \texttt{as.data.table()} for large genotype matrices\\
+\item
+  Save intermediate objects with \texttt{qs::qsave()}
+\end{itemize}
+
+\emph{Add benchmarks and profiling results as you refine your pipeline.}
+
+\chapter{FAQ and Troubleshooting}\label{faq-and-troubleshooting}
+
+\textbf{Q:} My map shows inflated distances---what should I check?\\
+\textbf{A:} Confirm genotype quality, missing data thresholds, and
+phasing parameters.
+
+Add questions and answers as they arise during your analyses.
+
+\chapter{Appendix}\label{appendix}
+
+\section{Function Reference}\label{function-reference}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Function & Purpose \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{make\_sequence()} & Create a sequence object \\
+\texttt{group\_markers()} & Assign markers to linkage groups \\
+\texttt{order\_markers()} & Determine marker order within a linkage
+group \\
+\texttt{estimate\_map()} & Estimate recombination fractions and build
+maps \\
+\end{longtable}
+
+\emph{Expand this reference automatically using
+\texttt{devtools::document()} once your Roxygen2 docs are complete.}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-Mollinari2019}
+Mollinari, M., \& Garcia, A. A. F. (2019). Linkage analysis and
+haplotype phasing in experimental autopolyploid populations with high
+ploidy level using hidden markov models. \emph{G3
+Genes\textbar Genomes\textbar Genetics}, \emph{9}, 3297--3314.
+\url{https://doi.org/10.1534/g3.119.400378}
+
+\bibitem[\citeproctext]{ref-mollinariSP2020}
+Mollinari, M., Olukolu, B. A., et al. (2020). Unraveling the hexaploid
+sweetpotato inheritance by extensive SNP discovery and genotype calling.
+\emph{G3: Genes\textbar Genomes\textbar Genetics}, \emph{10}(2),
+481--497. \url{https://doi.org/10.1534/g3.119.400620}
+
+\bibitem[\citeproctext]{ref-pereiraPotato2021}
+Pereira, L., Mollinari, M., et al. (2021). Unraveling recombination
+landscapes in autotetraploid potato with high-density SNP arrays.
+\emph{Heredity}, \emph{126}, 744--758.
+\url{https://doi.org/10.1038/s41437-021-00416-x}
+
+\bibitem[\citeproctext]{ref-Rabiner1989a}
+Rabiner, L. R. (1989). A tutorial on hidden markov models and selected
+applications in speech recognition. \emph{Proceedings of the IEEE},
+\emph{77}, 257--286. \url{https://doi.org/10.1109/5.18626}
+
+\bibitem[\citeproctext]{ref-gigaRose2024}
+Taniguti, L. M., Gitonga, K., et al. (2024). A chromosome-scale genome
+assembly of diploid rose illuminates ornamental trait evolution.
+\emph{GigaScience}, \emph{13}.
+\url{https://doi.org/10.1093/gigascience/giad092}
+
+\bibitem[\citeproctext]{ref-zhaoAlfalfa2023}
+Zhao, X., Blankenship, P., et al. (2023). Genotyping-by-target
+sequencing enables high-resolution mapping in tetraploid alfalfa.
+\emph{GENES}, \emph{14}(3).
+\url{https://doi.org/10.46265/genresj.EMOR6509}
+
+\end{CSLReferences}
+
+
+\backmatter
+
+
+\end{document}

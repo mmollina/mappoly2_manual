@@ -1,0 +1,23 @@
+"0","potato <- read_biparental_geno_csv(
+  file.in    = potato.file,
+  ploidy.p1  = 4,
+  ploidy.p2  = 4,
+  name.p1    = ""Atlantic"",
+  name.p2    = ""B1829-5""
+)
+"
+"1","Reading data:
+    Ploidy level of Atlantic : 4 
+    Ploidy level of B1829-5 : 4 
+    Number of individuals: 156 
+    Number of markers: 6511 
+    Number of informative markers: 6511 ( 100 %)
+    Chromosome information is available.
+    Position information is available.
+"
+"1","Filtering non-conforming markers...
+"
+"1","Filtering redundant markers...
+"
+"1","Data processing complete.
+"

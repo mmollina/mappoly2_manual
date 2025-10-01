@@ -1,0 +1,17 @@
+# Visualization and Interpretation
+
+*mappoly2* offers built‑in plotting functions plus compatibility with **ggplot2**.
+
+## Recombination Heatmaps
+
+```r
+plot_rf_heatmap(map_obj)
+```
+
+## Haplotype Configuration Plots
+
+```r
+plot_haplotype_phases(map_obj, individual = "Progeny_1")
+```
+
+Customize plots with the `theme_mappoly()` helper for consistent styling.

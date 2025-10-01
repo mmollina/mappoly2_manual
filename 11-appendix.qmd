@@ -1,0 +1,12 @@
+# Appendix
+
+## Function Reference
+
+| Function | Purpose |
+|----------|---------|
+| `make_sequence()` | Create a sequence object |
+| `group_markers()` | Assign markers to linkage groups |
+| `order_markers()` | Determine marker order within a linkage group |
+| `estimate_map()`  | Estimate recombination fractions and build maps |
+
+_Expand this reference automatically using `devtools::document()` once your Roxygen2 docs are complete._

@@ -1,0 +1,30 @@
+# Basic Workflow
+
+This chapter walks through a minimal end‑to‑end analysis.
+
+1. **Create a sequence object**
+
+```r
+seq_obj <- make_sequence(geno, ch = 1:10)
+```
+
+2. **Build linkage groups**
+
+```r
+lg <- group_markers(seq_obj)
+```
+
+3. **Order markers and estimate recombination**
+
+```r
+ordered <- order_markers(lg, method = "hmm")
+map_obj <- estimate_map(ordered)
+```
+
+4. **Visualize results**
+
+```r
+plot_map(map_obj)
+```
+
+Each step will be expanded with options, tips, and troubleshooting notes.

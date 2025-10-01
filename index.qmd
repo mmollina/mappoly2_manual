@@ -1,0 +1,68 @@
+# Preface
+
+Welcome to **mappoly2**—your complete, hands-on guide to constructing multilocus genetic maps for diploid and polyploid outcrossing populations in R. This manual is designed to support students, researchers, and plant breeders in generating efficient, scalable, and interpretable linkage maps using the extended MAPpoly framework. It includes functionality for multi-parent populations and mixed ploidy levels. Whether you're building your first genetic map or developing new statistical models for discovery or prediction in polyploids, this manual offers step-by-step guidance, theoretical background, practical code examples, and case studies based on real-world datasets.
+
+I spent considerable time reflecting on how best to structure this manual. While several excellent software tools exist for polyploid mapping and haplotype inference, theoretical foundations are often fragmented across publications. For students or researchers entering the world of polyploid genetics, this can make it challenging to grasp even the basics. My goal is to guide readers through the entire map construction process while clearly explaining the theory operating behind the scenes.
+
+The manual follows a logical progression: loading data, quality control and filtering, pairwise recombination fraction estimation and linkage phase, marker ordering, multilocus map reconstruction, recombination fraction and phase re-estimation, haplotype inference in offspring based on parental haplotypes, and finally, challenges specific to polyploids—such as preferential pairing and assessment of meiotic configurations.
+
+Because polyploids bring unique considerations, a few key assumptions and limitations should be addressed upfront:
+
+First, **mappoly2** (and its predecessor **MAPpoly**) does **not model double reduction**. As a result, marker configurations in offspring that arise due to double reduction (e.g., both parents have genotype *Aaaa*, and the offspring has *AAAa*) are treated as missing data. This may lead to some loss of information, particularly in haplotype reconstruction for affected individuals. For a detailed discussion, see Mollinari and Garcia (2019) and Zheng et al. (2020).
+
+Second, **mappoly2** does not take **preferential pairing** as a user-defined input. This relates to the distinction between **autopolyploids** and **allopolyploids**:
+
+* *Autopolyploids* result from genome duplication within a species and typically show random (polysomic) chromosome pairing during meiosis.
+* *Allopolyploids* arise from hybridization between different species and often exhibit preferential (disomic) pairing between homologous chromosomes from the same subgenome.
+
+Although preferential pairing is not modeled explicitly, **mappoly2** is robust to a moderate degree of preferentiality, which can be estimated *a posteriori*. Mollinari and Garcia (2019) provide simulation results showing how different levels of preferential pairing affect mapping accuracy. For cases of *complete* preferential pairing—such as in wheat (a classic allopolyploid)—the observed segregation may resemble diploid behavior, and **mappoly2** can be used accordingly.
+
+## Chapter Overview
+
+This manual is organized as follows:
+
+1. **Introduction to Genetic Mapping**
+   Concepts and historical context, with a focus on polyploid-specific challenges.
+
+2. **Theoretical Foundations**
+   Formal derivation of recombination models, HMM frameworks, and algorithmic strategies.
+
+3. **Data Input and Preprocessing**
+   Accepted formats, genotype calling, and preparation of analysis-ready datasets.
+
+4. **Quality Control and Filtering**
+   Diagnostic plots, filtering routines, and redundancy checks.
+
+5. **Pairwise Recombination and Linkage Phase Estimation**
+   Algorithms for recombination estimation and phase resolution between marker pairs.
+
+6. **Marker Ordering**
+   Methods and heuristics for constructing initial linkage group orderings.
+
+7. **Multilocus Map Construction**
+   HMM-based inference and re-estimation of recombination and linkage phase.
+
+8. **Haplotype Inference in Offspring**
+   Inference of transmission probabilities and graphical representation of inheritance.
+
+9. **Polyploid-Specific Analyses**
+   Preferential pairing, assessment of multivalent formation, and meiotic modeling.
+
+10. **Case Studies**
+    Real-world examples to demonstrate the practical use of the package.
+
+11. **Appendix: Quick Start Guide**
+    For experienced users needing to build a map quickly.
+
+## Citing mappoly2
+
+If you use **mappoly2** in your research, please cite the following publication(s):
+
+*\[To be completed with citation information, e.g., Mollinari et al., in prep / 2025]*
+
+## Contact and Contributions
+
+This project is under active development. Feedback, bug reports, and contributions are welcome.
+
+GitHub: [https://github.com/mmollinari/mappoly2](https://github.com/mmollinari/mappoly2)
+Author: Marcelo Mollinari (NC State University)
